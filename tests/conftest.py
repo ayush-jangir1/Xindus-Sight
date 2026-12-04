@@ -3,6 +3,8 @@
 Tests never call a real LLM and never read real keys, even when .env is filled in.
 """
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import dotenv
 
@@ -18,6 +20,9 @@ import pytest
 
 
 @pytest.fixture(autouse=True)
-def isolated_outbox(tmp_path, monkeypatch):
-    monkeypatch.setenv("WISMO_DB", str(tmp_path / "demo.sqlite3"))
-    monkeypatch.setenv("WISMO_SCAN_SECONDS", "0")
+def isolated_outbox(monkeypatch):
+    # Different Windows accounts can share TEMP but cannot enter each other's pytest folders.
+    with TemporaryDirectory(prefix="xindus-test-") as folder:
+        monkeypatch.setenv("WISMO_DB", str(Path(folder) / "demo.sqlite3"))
+        monkeypatch.setenv("WISMO_SCAN_SECONDS", "0")
+        yield
