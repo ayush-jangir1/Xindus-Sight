@@ -1,37 +1,88 @@
-# Xindus: "Where's my shipment?" agent
+# Xindus Sight
 
-A working prototype that answers *"why isn't my shipment moving, and where is it?"* over a WhatsApp-style chat. It is built for Xindus's India → US D2C journey: one shipment number covers pickup, India customs, the flight, US customs, handover to a US carrier, and the last-mile scans.
+Xindus Sight answers “Where is my shipment?” for orders travelling from India to the US. You can chat as a shopper, see which orders need a seller’s attention, or review follow-up messages in the operations inbox. The demo includes 22 fictional shipments and works without an API key.
 
-Google ADK runs two workflows and one shared Messaging agent. Shipment status, evidence, recipients and approval decisions come from Python. The model writes cited drafts for shoppers, sellers and partners. Each draft goes through the audience checks before it can be used.
+## Run it on your computer
 
-| Trigger | ADK workflow |
-|---|---|
-| A chat message | Resolve the order and account scope, diagnose the shipment, build the fact sheet, draft the reply and verify it. Fixed lookup replies and verified templates work offline. |
-| A partner event or timer | Diagnose the affected shipment or fleet, run the playbook, choose recipients, draft notices, verify them and reconcile the SQLite outbox against the new evidence. |
+### 1. Install Git and Python
 
-## Run it in 5 minutes (no API keys needed)
+Install [Git](https://git-scm.com/downloads) and [Python](https://www.python.org/downloads/) if you need them. Use Python 3.11 or later. The project was tested on Windows with Python 3.14. Open a **new PowerShell window** after installation.
 
-Use Python 3.11 or newer. After dependencies are installed, the prototype runs offline. Without a key, replies come from the verified templates.
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+```powershell
+git --version
+py -3 --version
 ```
 
-Then, in this order:
+Both commands should print a version. If Windows recognizes `python` instead of `py`, use `python -m venv .venv` in step 2.
 
-| # | Command | What it proves |
-|---|---|---|
-| 1 | `pytest` | Runs diagnosis, chat, ADK provider, workflow, lifecycle and web tests |
-| 2 | `python evals/run_evals.py --mode template` | 23/23 eval cases and 8/8 traps; a full report lands in `evals/reports/` |
-| 3 | `python -m wismo diagnose --all` | The status, bottleneck and owner for all 22 shipments |
-| 4 | `python -m wismo diagnose XS2014 --facts` | Messy partner data rebuilt into one clean timeline, plus the exact fact sheet the AI sees |
-| 5 | `uvicorn wismo.web.app:app` then open **http://localhost:8000** | The web demo: shopper, seller and Xindus Control Tower (walkthrough in [Five-minute demo](#five-minute-demo)) |
+### 2. Download and start the app for the first time
 
-Optional:
-- `python -m wismo chat --as consumer` is a terminal chat. Type `drafts` to see all three drafts.
-- **To have Gemma write the replies,** copy `.env.example` to `.env` and set `GEMMA_API_KEY`. It takes a Google AI Studio key (free) or a Hugging Face token. See *Choosing the LLM* below.
+Open PowerShell in the folder where you want to keep the project. Copy and run these lines in order. The install step downloads the packages and can take a few minutes.
+
+```powershell
+git clone https://github.com/ayush-jangir1/Xindus-Sight.git
+cd Xindus-Sight
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn wismo.web.app:app
+```
+
+When the terminal shows **Application startup complete**, open [the demo on your computer](http://127.0.0.1:8000). Leave PowerShell open while you use the app. Press **Ctrl+C** in that window to stop it.
+
+<details>
+<summary>macOS or Linux commands</summary>
+
+Open Terminal and run the following commands. Check that `python3 --version` reports 3.11 or later.
+
+```bash
+git clone https://github.com/ayush-jangir1/Xindus-Sight.git
+cd Xindus-Sight
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python -m uvicorn wismo.web.app:app
+```
+
+Open [the local demo](http://127.0.0.1:8000). For the update and test commands below, use `./.venv/bin/python` wherever you see `.\.venv\Scripts\python.exe`.
+
+</details>
+
+### 3. Try the demo
+
+1. Open **Track my order**, select **XS2003**, and ask *“Why hasn't my order moved?”* The answer should explain that the carrier has yet to record its first scan.
+2. Open **Seller Hub** and choose **Moradabad Brass Works**. Shipment **XS2007** shows a **USD 38.40** duty payment for the seller.
+3. Open **Control Tower → Operations inbox** and click **Scan shipments**. Find the seller notice for **XS2007**. Click **Confirm duty payment** to simulate the broker receiving payment. The seller payment request closes and the broker gets a request to confirm customs release. **Record customs release** advances the shipment to the US gateway. All notices stay on your computer.
+
+### 4. Pull updates on a later visit
+
+Once the project is on your computer, open PowerShell **inside the existing `Xindus-Sight` folder**. Stop the running app with **Ctrl+C**, then run:
+
+```powershell
+git pull --ff-only origin main
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn wismo.web.app:app
+```
+
+Open [the demo](http://127.0.0.1:8000) again. To start the same version another day, run just the last command. If port 8000 is busy, add `--port 8001` to the last command and open [port 8001](http://127.0.0.1:8001).
+
+### 5. Check that it works
+
+From the project folder, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe evals/run_evals.py --mode template
+```
+
+The verified baseline is **141 passing tests** and **23/23 evaluation cases**, including **8/8 trap cases**. To use a live model, copy `.env.example` to `.env`, add your own provider key, and restart the app. The default template demo requires no account or key.
+
+## How it works
+
+Google ADK runs two workflows with one shared Messaging agent. Python reconstructs the journey, determines the status and chooses who needs to act. The agent writes the message using a fact sheet, then Python checks it before anyone sees it.
+
+| Trigger | Workflow |
+|---|---|
+| A shopper or seller asks a question | Look up the order, diagnose it, draft the reply and check its claims against the evidence. |
+| A partner event arrives or a timer fires | Diagnose the affected orders, decide who can help, prepare a verified notice and update the local operations inbox. |
 
 ### The web demo
 
