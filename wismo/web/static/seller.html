@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seller Hub · Xindus</title>
+<link rel="icon" href="/static/brand/xindus-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/xindus.css">
+<style>
+  body { background: radial-gradient(70% 45% at 100% 0%, #fff1dc 0%, transparent 60%), var(--bg); min-height: 100vh; }
+  main { padding: 26px 0 100px; }
+  .welcome { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin: 22px 0 22px; }
+  .welcome h1 { font-size: 32px; letter-spacing: -.03em; margin: 0 0 4px; font-weight: 740; }
+  .welcome p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .asof { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+  .asof svg { width: 15px; height: 15px; }
+  .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; margin: 28px 0; }
+  .action-card { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 16px; background: linear-gradient(135deg, #fff7ea, #fffdf8); border: 1px solid #fbd9a5; box-shadow: var(--shadow-xs); }
+  .action-card .ic { width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center; }
+  .action-card .ic svg { width: 20px; height: 20px; }
+  .action-card .t { font-weight: 650; font-size: 14px; }
+  .action-card .t .mono { color: var(--muted); font-weight: 500; }
+  .action-card .d { font-size: 14px; color: var(--ink-2); margin: 4px 0 10px; }
+  .orders { padding: 0; overflow: hidden; }
+  .orders .hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; flex-wrap: wrap; }
+  .orders .hd h2 { margin: 0; font-size: 17px; letter-spacing: -.015em; }
+  .order-cell .id { font-weight: 650; }
+  .order-cell .p { color: var(--muted); font-size: 13px; }
+  .need { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #8a5300; background: var(--saffron-50); border: 1px solid #fbd9a5; border-radius: 6px; padding: 2px 7px; margin-top: 4px; }
+  .need svg { width: 12px; height: 12px; }
+  .stagecell { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .chev { color: var(--faint); }
+  .chev svg { width: 18px; height: 18px; }
+  .drawer .title { font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+  .drawer .title .mono { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .drawer .journey .lbl { font-size: 11px; }
+  .copyrow { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  .unk { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
+  /* chat dock */
+  .fab { position: fixed; right: 28px; bottom: 28px; z-index: 50; height: 56px; padding: 0 22px 0 18px; border-radius: 999px; border: 0; cursor: pointer;
+         background: var(--wa-dark); color: #fff; font-weight: 650; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 14px 30px -10px rgba(0, 128, 105, .6); transition: transform .2s var(--ease); }
+  .fab:hover { transform: translateY(-2px); }
+  .fab svg { width: 22px; height: 22px; }
+  .dock { position: fixed; right: 28px; bottom: 96px; width: 390px; height: 600px; max-height: calc(100vh - 130px); z-index: 55; border-radius: 22px; overflow: hidden;
+          box-shadow: var(--shadow-lg); transform: translateY(16px) scale(.98); opacity: 0; pointer-events: none; transition: all .28s var(--ease); display: flex; }
+  .dock.open { transform: none; opacity: 1; pointer-events: auto; }
+  .dock .wa { width: 100%; }
+  .dock .wa-head button { border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; }
+  .dock .wa-head button svg { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container inner">
+    <a class="brand" href="/"><img src="/static/brand/xindus-logo.png" alt="Xindus"><span class="divider"></span><span class="product">Seller Hub</span></a>
+    <div class="spacer"></div>
+    <a class="back" href="/" id="back"></a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="demo-note">
+    <span class="k" id="demo-k"></span>
+    <label class="sr-only" for="acct">Seller account</label>
+    <select class="select" id="acct" style="height:34px"></select>
+  </div>
+
+  <div class="welcome">
+    <div><h1 id="hi">Namaste</h1><p id="sub"></p></div>
+    <span class="asof" id="asof"></span>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div id="actions-wrap"></div>
+
+  <div class="card orders" style="margin-top: 24px">
+    <div class="hd">
+      <h2>Your orders</h2>
+      <div class="chips" id="filters"></div>
+    </div>
+    <table class="table">
+      <thead><tr><th>Order</th><th>Customer</th><th>Progress</th><th>Status</th><th>Promised by</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Order details">
+  <div class="dh"><div style="flex:1" id="dh"></div><button class="icon-btn" id="close" aria-label="Close"></button></div>
+  <div class="db" id="db"></div>
+</aside>
+
+<button class="fab" id="fab"></button>
+<div class="dock" id="dock">
+  <div class="wa" id="chat">
+    <div class="wa-head">
+      <div class="av"><img src="/static/brand/xindus-logo.png" alt=""></div>
+      <div class="grow"><div class="nm">Xindus Seller Support <span id="verified"></span></div></div>
+      <button id="dock-close" aria-label="Close chat"></button>
+    </div>
+    <div class="wa-body"></div>
+    <div class="wa-quick"></div>
+    <form class="wa-input"><input placeholder="Ask about any of your orders" aria-label="Message"><button aria-label="Send" id="send"></button></form>
+  </div>
+</div>
+
+<script src="/static/js/ui.js"></script>
+<script>
+  const { ICONS, $, $$, esc, api, status, journey, miniJourney, toast, Chat, sessionId } = UI;
+  $("#back").innerHTML = ICONS.back + "Home";
+  $("#demo-k").innerHTML = ICONS.user + "Signed in as";
+  $("#close").innerHTML = ICONS.x;
+  $("#fab").innerHTML = ICONS.chat + "Ask Xindus";
+  $("#dock-close").innerHTML = ICONS.x;
+  $("#verified").innerHTML = ICONS.verified;
+  $("#send").innerHTML = ICONS.send;
+
+  const state = { data: null, filter: "all", sid: sessionId(), slug: null, current: null };
+
+  const chat = Chat({
+    root: $("#chat"),
+    onSend: async (text) => {
+      const r = await api("/api/chat", { session_id: state.sid, message: text, view: "seller", seller: state.slug });
+      return { reply: r.reply, verified: r.reply_source !== "fixed" };
+    },
+  });
+
+  function tile(ic, tone, label, value, hint) {
+    return `<div class="card tile"><div class="ic ${tone}">${ICONS[ic]}</div><div><div class="label">${label}</div><div class="value">${value}</div>${hint ? `<div class="hint">${hint}</div>` : ""}</div></div>`;
+  }
+
+  function render() {
+    const d = state.data, k = d.kpis;
+    $("#hi").textContent = `Namaste, ${d.seller.first_name} 👋`;
+    $("#sub").textContent = `${d.seller.name} · ${d.seller.city}`;
+    $("#asof").innerHTML = ICONS.clock + "Updated " + esc(d.as_of);
+    $("#tiles").innerHTML =
+      tile("truck", "blue", "In transit", k.in_transit) +
+      tile("flag", "saffron", "Need your action", k.needs_action) +
+      tile("clock", "warning", "May arrive late", k.at_risk) +
+      tile("home", "good", "Delivered", k.delivered);
+    $("#actions-wrap").innerHTML = d.actions.length ? `
+      <div class="actions">${d.actions.map((a) => `
+        <div class="action-card">
+          <div class="ic saffron">${ICONS.flag}</div>
+          <div style="flex:1"><div class="t">Action needed · <span class="mono">${esc(a.id)}</span> ${esc(a.product)}</div>
+          <div class="d">${esc(a.action)}</div>
+          <button class="btn sm ghost" data-open="${esc(a.id)}">View order ${ICONS.arrow}</button></div>
+        </div>`).join("")}</div>` : "";
+    const counts = { all: d.orders.length, action: d.orders.filter((o) => o.needs_action).length,
+      transit: d.orders.filter((o) => !["DELIVERED", "DELIVERED_LATE"].includes(o.status)).length,
+      delivered: d.orders.filter((o) => ["DELIVERED", "DELIVERED_LATE"].includes(o.status)).length };
+    const names = { all: "All", action: "Needs action", transit: "In transit", delivered: "Delivered" };
+    $("#filters").innerHTML = Object.keys(names).map((f) => `<button class="chip ${state.filter === f ? "on" : ""}" data-f="${f}">${names[f]} <span class="n">${counts[f]}</span></button>`).join("");
+    const rows = d.orders.filter((o) => state.filter === "all" || (state.filter === "action" && o.needs_action) ||
+      (state.filter === "transit" && !["DELIVERED", "DELIVERED_LATE"].includes(o.status)) ||
+      (state.filter === "delivered" && ["DELIVERED", "DELIVERED_LATE"].includes(o.status)));
+    $("#rows").innerHTML = rows.map((o) => `
+      <tr data-open="${esc(o.id)}">
+        <td class="order-cell"><div class="id">${esc(o.id)}</div><div class="p">${esc(o.product)}</div>
+          ${o.needs_action ? `<span class="need">${ICONS.flag}Action needed</span>` : ""}</td>
+        <td><div class="strong">${esc(o.customer)}</div><div class="muted" style="font-size:13px">${esc(o.city)}</div></td>
+        <td>${miniJourney(o.journey)}<div class="stagecell">${esc(o.stage_label[0].toUpperCase() + o.stage_label.slice(1))}</div></td>
+        <td>${status(o.tone, o.label)}</td>
+        <td><div class="strong">${esc(o.promised)}</div><div style="margin-top:4px">${status(o.promise_tone, o.promise_label)}</div></td>
+        <td class="chev">${ICONS.arrow}</td>
+      </tr>`).join("") || `<tr><td colspan="6" class="muted" style="text-align:center;padding:30px">No orders here.</td></tr>`;
+  }
+
+  async function openOrder(id) {
+    const o = await api(`/api/seller/${state.slug}/order/${id}`);
+    state.current = o;
+    $("#dh").innerHTML = `<div class="title"><span class="mono">${esc(o.id)}</span> · ${esc(o.product)}</div>
+      <div class="muted" style="font-size:14px;margin:2px 0 10px">For ${esc(o.customer)} in ${esc(o.city)}</div>${status(o.tone, o.label, "lg")}`;
+    const sec = (h, body) => `<div class="block"><div class="h">${h}</div>${body}</div>`;
+    let html = sec("Journey", journey(o.journey));
+    html += `<div class="block"><div class="callout ${o.tone}">${ICONS[o.tone]}<div>${esc(o.headline)}</div></div></div>`;
+    if (o.action) html += sec("What you need to do", `<div class="callout action">${ICONS.flag}<div><b>${esc(o.action)}</b></div></div>`);
+    const holding = [o.issue, o.bottleneck, o.holder].filter(Boolean);
+    if (holding.length && !["Delivered", "Delivered late"].includes(o.label)) html += sec("What's holding it up", `<div class="quote" style="white-space:normal">${holding.map(esc).join("<br>")}</div>`);
+    if (o.doing) html += sec("Proposed follow-up", `<div class="callout info">${ICONS.mail}<div>${esc(o.doing)}</div></div>`);
+    if (o.unknowns.length) html += sec("What we don't know yet", `<ul class="unk">${o.unknowns.map((u) => `<li>${esc(u[0].toUpperCase() + u.slice(1))}</li>`).join("")}</ul>`);
+    html += sec("Delivery promise", `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>${esc(o.promised)}</b>${status(o.promise_tone, o.promise_label)}</div><div class="muted" style="font-size:14px;margin-top:6px">${esc(o.promise_text)}</div>`);
+    html += sec("Message for your customer", `<div class="quote">${esc(o.consumer_message)}</div>
+      <div class="copyrow"><span></span>
+      <button class="btn sm ghost" id="copymsg">${ICONS.copy}Copy</button></div>`);
+    html += sec("Tracking history", `<ul class="feed">${o.updates.map((u) => `<li class="${u.inferred ? "inf" : ""}"><span class="dot"></span><div><div class="x">${esc(u.text)}</div><div class="w">${esc(u.when || "No scan received for this step")}</div></div></li>`).join("")}</ul>`);
+    $("#db").innerHTML = html; $("#db").scrollTop = 0;
+    $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
+  }
+  function closeDrawer() { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); }
+
+  async function loadSeller(slug) {
+    state.slug = slug; state.filter = "all"; state.sid = sessionId();
+    state.data = await api("/api/seller/" + slug);
+    render();
+    const d = state.data;
+    const attention = d.orders.find((o) => o.needs_action) || d.orders.find((o) => o.tone !== "good") || d.orders[0];
+    const other = d.orders.find((o) => o.id !== attention.id) || attention;
+    chat.clear("Today");
+    chat.add("bot", `Namaste ${d.seller.first_name}! 🙏 Ask me about any of your orders.`);
+    chat.setQuick(["Where is my order?", `What do I need to do for ${attention.id}?`, `Any update on ${other.id}?`, `When will ${attention.id} reach my customer?`, "Where is XS9999?"]);
+    const url = new URL(location.href); url.searchParams.set("seller", slug); history.replaceState(null, "", url);
+  }
+
+  document.addEventListener("click", (e) => {
+    const o = e.target.closest("[data-open]"); if (o) { openOrder(o.dataset.open); return; }
+    const f = e.target.closest("[data-f]"); if (f) { state.filter = f.dataset.f; render(); return; }
+    if (e.target.closest("#copymsg")) { navigator.clipboard?.writeText(state.current.consumer_message); toast("Message copied"); }
+  });
+  $("#close").addEventListener("click", closeDrawer);
+  $("#scrim").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); $("#dock").classList.remove("open"); } });
+  $("#fab").addEventListener("click", () => { $("#dock").classList.toggle("open"); if ($("#dock").classList.contains("open")) $(".wa-input input", $("#dock")).focus(); });
+  $("#dock-close").addEventListener("click", () => $("#dock").classList.remove("open"));
+  $("#acct").addEventListener("change", (e) => loadSeller(e.target.value));
+
+  (async function init() {
+    const sellers = await api("/api/sellers");
+    const want = new URL(location.href).searchParams.get("seller") || "moradabad-brass-works";
+    $("#acct").innerHTML = sellers.map((s) => `<option value="${s.slug}" ${s.slug === want ? "selected" : ""}>${esc(s.name)} · ${s.orders} orders${s.needs_action ? " · " + s.needs_action + " need action" : ""}</option>`).join("");
+    await loadSeller(sellers.some((s) => s.slug === want) ? want : sellers[0].slug);
+  })();
+</script>
+</body>
+</html>

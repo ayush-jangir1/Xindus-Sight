@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xindus · Where's my shipment?</title>
+<link rel="icon" href="/static/brand/xindus-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/xindus.css">
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column;
+         background: radial-gradient(60% 50% at 85% 0%, #dbe9f8 0%, transparent 60%),
+                     radial-gradient(50% 40% at 10% 15%, #fff1dc 0%, transparent 60%), #fff; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 48px 0 40px; }
+  .intro { text-align: center; margin-bottom: 44px; }
+  .intro h1 { font-size: clamp(34px, 4vw, 50px); letter-spacing: -.035em; line-height: 1.05; margin: 0 0 12px; font-weight: 760; }
+  .intro h1 span { color: var(--blue); }
+  .intro p { margin: 0; color: var(--muted); font-size: 17px; }
+
+  .entries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .entry {
+    position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 24px;
+    overflow: hidden; color: var(--ink); box-shadow: var(--shadow); transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .entry:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+  .entry::after {
+    content: ""; position: absolute; inset: 0; border-radius: 24px; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity .35s;
+    background: linear-gradient(135deg, var(--accent), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .entry:hover::after { opacity: 1; }
+  .entry .art { height: 240px; position: relative; overflow: hidden; display: grid; place-items: center; }
+  .entry .body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+  .entry .who { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+  .entry .who svg { width: 16px; height: 16px; }
+  .entry h3 { font-size: 23px; letter-spacing: -.02em; margin: 8px 0 6px; font-weight: 720; }
+  .entry p { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+  .entry .cta { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 650; color: var(--accent-ink); }
+  .entry .cta svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+  .entry:hover .cta svg { transform: translateX(5px); }
+  .entry.shopper { --accent: #00a884; --accent-ink: #00715a; }
+  .entry.seller { --accent: #e8952b; --accent-ink: #9a5b00; }
+  .entry.team { --accent: #1262af; --accent-ink: #0b437c; }
+  .entry.shopper .art { background: radial-gradient(120% 90% at 20% 0%, #d8f5ea 0%, #eefaf5 45%, #f7fcfa 100%); }
+  .entry.seller .art { background: radial-gradient(120% 90% at 80% 0%, #ffe6c2 0%, #fff4e3 45%, #fffaf3 100%); }
+  .entry.team .art { background: radial-gradient(120% 90% at 50% 0%, #d4e5f8 0%, #eaf2fc 45%, #f6f9fe 100%); }
+
+  /* card art */
+  .mini-phone { width: 200px; height: 290px; border-radius: 30px; background: #111; padding: 7px; box-shadow: var(--shadow-lg); transform: translateY(46px) rotate(-4deg); transition: transform .5s var(--ease); }
+  .entry:hover .mini-phone { transform: translateY(34px) rotate(-2deg); }
+  .mini-phone .scr { height: 100%; border-radius: 24px; overflow: hidden; background: var(--wa-bg); }
+  .mini-phone .hd { background: var(--wa-dark); height: 46px; display: flex; align-items: center; gap: 7px; padding: 12px 10px 0; color: #fff; font-size: 11px; font-weight: 600; }
+  .mini-phone .hd i { width: 20px; height: 20px; border-radius: 50%; background: #fff; display: block; }
+  .mini-phone .bd { padding: 10px 8px; display: grid; gap: 6px; }
+  .mini-phone .b { font-size: 9.5px; line-height: 1.35; padding: 5px 7px; border-radius: 7px; background: #fff; max-width: 88%; box-shadow: 0 1px .5px rgba(0,0,0,.1); }
+  .mini-phone .b.me { background: var(--wa-out); justify-self: end; }
+  .mini-dash { width: 290px; background: #fff; border-radius: 16px; box-shadow: var(--shadow-lg); padding: 14px; transform: translateY(18px); transition: transform .5s var(--ease); }
+  .entry:hover .mini-dash { transform: translateY(8px); }
+  .mini-dash .kp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .mini-dash .kp div { background: var(--bg); border-radius: 10px; padding: 7px 9px; font-size: 10px; color: var(--muted); }
+  .mini-dash .kp b { display: block; font-size: 17px; color: var(--ink); letter-spacing: -.02em; }
+  .mini-dash .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 2px; border-top: 1px solid var(--line-2); font-size: 11px; }
+  .mini-dash .row .status { height: 20px; font-size: 10px; padding: 0 7px 0 5px; }
+  .mini-dash .row .status svg { width: 12px; height: 12px; }
+  .mini-dash .act { margin-top: 8px; background: var(--saffron-50); border: 1px solid #fbd9a5; border-radius: 9px; padding: 7px 9px; font-size: 10.5px; color: #7a4a00; font-weight: 500; }
+  .mini-tl { width: 300px; background: #fff; border-radius: 16px; box-shadow: var(--shadow-lg); padding: 14px 16px; transform: translateY(16px); transition: transform .5s var(--ease); }
+  .entry:hover .mini-tl { transform: translateY(6px); }
+  .mini-tl .r { display: grid; grid-template-columns: 14px 1fr auto; gap: 9px; align-items: center; font-size: 11px; padding: 4px 0; }
+  .mini-tl .r i { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); display: block; }
+  .mini-tl .r.hold i { background: #fff; border: 2px solid var(--serious); }
+  .mini-tl .r span:last-child { color: var(--faint); font-family: var(--mono); font-size: 9.5px; }
+  .mini-tl .bn { margin-top: 8px; display: flex; gap: 6px; align-items: center; background: var(--serious-bg); border-radius: 9px; padding: 7px 9px; font-size: 10.5px; font-weight: 600; }
+  .mini-tl .bn svg { width: 14px; height: 14px; color: var(--serious); }
+
+  footer { padding: 0 0 28px; text-align: center; color: var(--faint); font-size: 13px; }
+
+  .reveal { opacity: 0; transform: translateY(16px); animation: rise .7s var(--ease) forwards; }
+  .reveal:nth-child(2) { animation-delay: .08s; } .reveal:nth-child(3) { animation-delay: .16s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (max-width: 1000px) { .entries { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container inner">
+    <a class="brand" href="/"><img src="/static/brand/xindus-logo.png" alt="Xindus"></a>
+    <div class="spacer"></div>
+    <span class="tag blue">Demo</span>
+  </div>
+</header>
+
+<main class="container">
+  <div class="intro">
+    <h1>Where's my <span>shipment?</span></h1>
+    <p>Pick who you are.</p>
+  </div>
+
+  <div class="entries">
+    <a class="entry shopper reveal" href="/track">
+      <div class="art">
+        <div class="mini-phone"><div class="scr">
+          <div class="hd"><i></i>Xindus</div>
+          <div class="bd">
+            <div class="b me">Where is my order XS2003?</div>
+            <div class="b">Your parcel was handed to PacWest Courier on 28 Nov 2026 and hasn't been scanned since. Its current location is unconfirmed.</div>
+            <div class="b">We don't yet know the new delivery date.</div>
+          </div>
+        </div></div>
+      </div>
+      <div class="body">
+        <span class="who" data-ic="chat"></span>
+        <h3>Track my order</h3>
+        <p>Chat about your order and see where it is.</p>
+        <span class="cta">Open <i data-ic="arrow"></i></span>
+      </div>
+    </a>
+
+    <a class="entry seller reveal" href="/seller">
+      <div class="art">
+        <div class="mini-dash">
+          <div class="kp"><div><b>3</b>In transit</div><div><b>1</b>Needs your action</div></div>
+          <div class="row"><span><b>XS2007</b> Brass wall plates</span><span class="status serious" data-st="serious">On hold</span></div>
+          <div class="row"><span><b>XS2005</b> Brass diya set</span><span class="status warning" data-st="warning">Delayed</span></div>
+          <div class="row"><span><b>XS1003</b> Brass table lamp</span><span class="status good" data-st="good">On track</span></div>
+          <div class="act">Pay the pending import duty of USD 38.40 for XS2007</div>
+        </div>
+      </div>
+      <div class="body">
+        <span class="who" data-ic="store"></span>
+        <h3>Seller Hub</h3>
+        <p>Your orders, what's holding them up, and what to do.</p>
+        <span class="cta">Open <i data-ic="arrow"></i></span>
+      </div>
+    </a>
+
+    <a class="entry team reveal" href="/ops">
+      <div class="art">
+        <div class="mini-tl">
+          <div class="r"><i></i><span>Picked up · Moradabad</span><span>ev_02</span></div>
+          <div class="r"><i></i><span>Cleared India customs</span><span>ev_05</span></div>
+          <div class="r"><i></i><span>Flight MC 101 → JFK</span><span>ev_06</span></div>
+          <div class="r hold"><i></i><span>US customs hold · duty</span><span>ev_09</span></div>
+          <div class="bn" data-bn>Bottleneck: US customs, 3 days · seller to act</div>
+        </div>
+      </div>
+      <div class="body">
+        <span class="who" data-ic="radar"></span>
+        <h3>Control Tower</h3>
+        <p>Every shipment, its bottleneck, and the evidence behind each reply.</p>
+        <span class="cta">Open <i data-ic="arrow"></i></span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer>Demo with simulated shipment data · <span id="asof">as of 4 Dec 2026</span></footer>
+
+<script src="/static/js/ui.js"></script>
+<script>
+  const { ICONS, $, $$, api } = UI;
+  $$("[data-ic]").forEach((el) => {
+    const name = el.dataset.ic;
+    const label = { chat: "Shopper", store: "Seller", radar: "Xindus team" }[name];
+    el.innerHTML = el.classList.contains("who") ? ICONS[name] + label : ICONS[name];
+  });
+  $$("[data-st]").forEach((el) => el.insertAdjacentHTML("afterbegin", ICONS[el.dataset.st]));
+  $("[data-bn]").insertAdjacentHTML("afterbegin", ICONS.serious);
+  api("/api/config").then((c) => { $("#asof").textContent = "as of " + c.as_of; }).catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,885 @@
+{
+  "as_of": "2026-12-04T17:30:00Z",
+  "shipments": [
+    {
+      "shipment_id": "XS1001",
+      "scenario": "Delivered on time",
+      "seller": {
+        "name": "Jaipur Block Prints",
+        "contact": "Ritu Sharma",
+        "city": "Jaipur"
+      },
+      "consumer": {
+        "first_name": "Emily",
+        "last_name": "Carter",
+        "city": "Brooklyn",
+        "state": "NY",
+        "phone": "+1-718-555-0142",
+        "email": "emily.carter@example.com"
+      },
+      "product": "Hand block-printed cotton bedsheet set",
+      "declared_value_usd": 64,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-22T10:15:00+05:30",
+      "promised_delivery_date": "2026-12-01",
+      "destination_tz": "-05:00",
+      "origin": "Jaipur, India",
+      "destination": "Brooklyn, NY, USA",
+      "export_gateway": "DEL",
+      "last_mile": {
+        "carrier": "UPS",
+        "source": "ups_api",
+        "tracking_number": "1Z9X47A20391827364"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "IndoClear Customs Brokers",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "UPS"
+      }
+    },
+    {
+      "shipment_id": "XS1002",
+      "scenario": "Delivered early, connection via Dubai",
+      "seller": {
+        "name": "Kerala Spice Co.",
+        "contact": "Anil Menon",
+        "city": "Kochi"
+      },
+      "consumer": {
+        "first_name": "Marcus",
+        "last_name": "Lee",
+        "city": "Chicago",
+        "state": "IL",
+        "phone": "+1-312-555-0187",
+        "email": "marcus.lee@example.com"
+      },
+      "product": "Assorted whole spices gift box",
+      "declared_value_usd": 38,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-23T11:00:00+05:30",
+      "promised_delivery_date": "2026-12-06",
+      "destination_tz": "-06:00",
+      "origin": "Kochi, India",
+      "destination": "Chicago, IL, USA",
+      "export_gateway": "BOM",
+      "last_mile": {
+        "carrier": "USPS",
+        "source": "usps_api",
+        "tracking_number": "9400111899223344556677"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "WestPort Customs Services",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "USPS"
+      }
+    },
+    {
+      "shipment_id": "XS1003",
+      "scenario": "Last-mile scans moving normally",
+      "seller": {
+        "name": "Moradabad Brass Works",
+        "contact": "Imran Qureshi",
+        "city": "Moradabad"
+      },
+      "consumer": {
+        "first_name": "Priya",
+        "last_name": "Nair",
+        "city": "Dallas",
+        "state": "TX",
+        "phone": "+1-214-555-0119",
+        "email": "priya.nair@example.com"
+      },
+      "product": "Brass table lamp",
+      "declared_value_usd": 85,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-25T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-06",
+      "destination_tz": "-06:00",
+      "origin": "Moradabad, India",
+      "destination": "Dallas, TX, USA",
+      "export_gateway": "DEL",
+      "last_mile": {
+        "carrier": "FedEx",
+        "source": "fedex_api",
+        "tracking_number": "784512093317"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "IndoClear Customs Brokers",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "FedEx"
+      }
+    },
+    {
+      "shipment_id": "XS1004",
+      "scenario": "Just picked up",
+      "seller": {
+        "name": "Bengaluru Craft Studio",
+        "contact": "Kavya Rao",
+        "city": "Bengaluru"
+      },
+      "consumer": {
+        "first_name": "Daniel",
+        "last_name": "Brooks",
+        "city": "Seattle",
+        "state": "WA",
+        "phone": "+1-206-555-0164",
+        "email": "daniel.brooks@example.com"
+      },
+      "product": "Wooden stacking toy set",
+      "declared_value_usd": 42,
+      "incoterm": "DDP",
+      "booked_at": "2026-12-03T11:30:00+05:30",
+      "promised_delivery_date": "2026-12-14",
+      "destination_tz": "-08:00",
+      "origin": "Bengaluru, India",
+      "destination": "Seattle, WA, USA",
+      "export_gateway": "BLR",
+      "last_mile": {
+        "carrier": "UPS",
+        "source": "ups_api",
+        "tracking_number": "1Z9X47A20391827401"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "Deccan Customs Associates",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "UPS"
+      }
+    },
+    {
+      "shipment_id": "XS1005",
+      "scenario": "Flight departed (airline + Xindus mirror report, merged)",
+      "seller": {
+        "name": "Chennai Silk House",
+        "contact": "Lakshmi Iyer",
+        "city": "Chennai"
+      },
+      "consumer": {
+        "first_name": "Sofia",
+        "last_name": "Martinez",
+        "city": "San Diego",
+        "state": "CA",
+        "phone": "+1-619-555-0133",
+        "email": "sofia.martinez@example.com"
+      },
+      "product": "Kanchipuram silk saree",
+      "declared_value_usd": 180,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-29T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-10",
+      "destination_tz": "-08:00",
+      "origin": "Chennai, India",
+      "destination": "San Diego, CA, USA",
+      "export_gateway": "MAA",
+      "last_mile": {
+        "carrier": "FedEx",
+        "source": "fedex_api",
+        "tracking_number": "784512093402"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "Coromandel Clearing Agents",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "FedEx"
+      }
+    },
+    {
+      "shipment_id": "XS1006",
+      "scenario": "At US customs, within normal window",
+      "seller": {
+        "name": "Delhi Leather Co.",
+        "contact": "Arjun Mehta",
+        "city": "Delhi"
+      },
+      "consumer": {
+        "first_name": "James",
+        "last_name": "O'Connor",
+        "city": "Boston",
+        "state": "MA",
+        "phone": "+1-617-555-0108",
+        "email": "james.oconnor@example.com"
+      },
+      "product": "Leather messenger bag",
+      "declared_value_usd": 120,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-29T12:00:00+05:30",
+      "promised_delivery_date": "2026-12-08",
+      "destination_tz": "-05:00",
+      "origin": "Delhi, India",
+      "destination": "Boston, MA, USA",
+      "export_gateway": "DEL",
+      "last_mile": {
+        "carrier": "UPS",
+        "source": "ups_api",
+        "tracking_number": "1Z9X47A20391827422"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "IndoClear Customs Brokers",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "UPS"
+      }
+    },
+    {
+      "shipment_id": "XS1007",
+      "scenario": "Out for delivery today",
+      "seller": {
+        "name": "Jaipur Block Prints",
+        "contact": "Ritu Sharma",
+        "city": "Jaipur"
+      },
+      "consumer": {
+        "first_name": "Aisha",
+        "last_name": "Khan",
+        "city": "Philadelphia",
+        "state": "PA",
+        "phone": "+1-215-555-0176",
+        "email": "aisha.khan@example.com"
+      },
+      "product": "Block-printed cotton kurta set",
+      "declared_value_usd": 55,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-25T09:30:00+05:30",
+      "promised_delivery_date": "2026-12-05",
+      "destination_tz": "-05:00",
+      "origin": "Jaipur, India",
+      "destination": "Philadelphia, PA, USA",
+      "export_gateway": "DEL",
+      "last_mile": {
+        "carrier": "UPS",
+        "source": "ups_api",
+        "tracking_number": "1Z9X47A20391827455"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "IndoClear Customs Brokers",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "UPS"
+      }
+    },
+    {
+      "shipment_id": "XS1008",
+      "scenario": "Delivered after the promised date",
+      "seller": {
+        "name": "Chennai Silk House",
+        "contact": "Lakshmi Iyer",
+        "city": "Chennai"
+      },
+      "consumer": {
+        "first_name": "Ryan",
+        "last_name": "Mitchell",
+        "city": "Seattle",
+        "state": "WA",
+        "phone": "+1-206-555-0191",
+        "email": "ryan.mitchell@example.com"
+      },
+      "product": "Silk stole set",
+      "declared_value_usd": 70,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-18T10:00:00+05:30",
+      "promised_delivery_date": "2026-11-29",
+      "destination_tz": "-08:00",
+      "origin": "Chennai, India",
+      "destination": "Seattle, WA, USA",
+      "export_gateway": "MAA",
+      "last_mile": {
+        "carrier": "FedEx",
+        "source": "fedex_api",
+        "tracking_number": "784512093488"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "Coromandel Clearing Agents",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "FedEx"
+      }
+    },
+    {
+      "shipment_id": "XS2001",
+      "scenario": "Stuck in India export customs: filed 5 days ago, no clearance, no reason given",
+      "seller": {
+        "name": "Jaipur Block Prints",
+        "contact": "Ritu Sharma",
+        "city": "Jaipur"
+      },
+      "consumer": {
+        "first_name": "Hannah",
+        "last_name": "Wright",
+        "city": "Brooklyn",
+        "state": "NY",
+        "phone": "+1-718-555-0125",
+        "email": "hannah.wright@example.com"
+      },
+      "product": "Indigo block-printed quilt",
+      "declared_value_usd": 95,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-26T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-07",
+      "destination_tz": "-05:00",
+      "origin": "Jaipur, India",
+      "destination": "Brooklyn, NY, USA",
+      "export_gateway": "DEL",
+      "last_mile": {
+        "carrier": "UPS",
+        "source": "ups_api",
+        "tracking_number": "1Z9X47A20391827503"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "IndoClear Customs Brokers",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "UPS"
+      }
+    },
+    {
+      "shipment_id": "XS2002",
+      "scenario": "India export customs hold: invoice/HS-code query, seller documents needed",
+      "seller": {
+        "name": "Kerala Spice Co.",
+        "contact": "Anil Menon",
+        "city": "Kochi"
+      },
+      "consumer": {
+        "first_name": "Kevin",
+        "last_name": "Patel",
+        "city": "Edison",
+        "state": "NJ",
+        "phone": "+1-732-555-0150",
+        "email": "kevin.patel@example.com"
+      },
+      "product": "Black pepper and cardamom pack",
+      "declared_value_usd": 30,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-28T10:30:00+05:30",
+      "promised_delivery_date": "2026-12-09",
+      "destination_tz": "-05:00",
+      "origin": "Kochi, India",
+      "destination": "Edison, NJ, USA",
+      "export_gateway": "BOM",
+      "last_mile": {
+        "carrier": "USPS",
+        "source": "usps_api",
+        "tracking_number": "9400111899223344556701"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "WestPort Customs Services",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "USPS"
+      }
+    },
+    {
+      "shipment_id": "XS2003",
+      "scenario": "No carrier scan for 6 days after handover to a regional carrier",
+      "seller": {
+        "name": "Bengaluru Craft Studio",
+        "contact": "Kavya Rao",
+        "city": "Bengaluru"
+      },
+      "consumer": {
+        "first_name": "Laura",
+        "last_name": "Chen",
+        "city": "Portland",
+        "state": "OR",
+        "phone": "+1-503-555-0138",
+        "email": "laura.chen@example.com"
+      },
+      "product": "Hand-painted wooden puzzle set",
+      "declared_value_usd": 48,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-20T11:00:00+05:30",
+      "promised_delivery_date": "2026-12-05",
+      "destination_tz": "-08:00",
+      "origin": "Bengaluru, India",
+      "destination": "Portland, OR, USA",
+      "export_gateway": "BLR",
+      "last_mile": {
+        "carrier": "PacWest Courier",
+        "source": "pacwest_api",
+        "tracking_number": "PW-88231047"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "Deccan Customs Associates",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "PacWest Courier"
+      }
+    },
+    {
+      "shipment_id": "XS2004",
+      "scenario": "No scan for 8 days after USPS acceptance; promised date passed",
+      "seller": {
+        "name": "Delhi Leather Co.",
+        "contact": "Arjun Mehta",
+        "city": "Delhi"
+      },
+      "consumer": {
+        "first_name": "Michael",
+        "last_name": "Davis",
+        "city": "Atlanta",
+        "state": "GA",
+        "phone": "+1-404-555-0172",
+        "email": "michael.davis@example.com"
+      },
+      "product": "Leather laptop sleeve",
+      "declared_value_usd": 75,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-17T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-02",
+      "destination_tz": "-05:00",
+      "origin": "Delhi, India",
+      "destination": "Atlanta, GA, USA",
+      "export_gateway": "DEL",
+      "last_mile": {
+        "carrier": "USPS",
+        "source": "usps_api",
+        "tracking_number": "9400111899223344556718"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "IndoClear Customs Brokers",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "USPS"
+      }
+    },
+    {
+      "shipment_id": "XS2005",
+      "scenario": "Missed connection in Dubai, rebooked onto a later flight",
+      "seller": {
+        "name": "Moradabad Brass Works",
+        "contact": "Imran Qureshi",
+        "city": "Moradabad"
+      },
+      "consumer": {
+        "first_name": "Olivia",
+        "last_name": "Brown",
+        "city": "Jersey City",
+        "state": "NJ",
+        "phone": "+1-201-555-0144",
+        "email": "olivia.brown@example.com"
+      },
+      "product": "Brass diya set",
+      "declared_value_usd": 60,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-28T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-07",
+      "destination_tz": "-05:00",
+      "origin": "Moradabad, India",
+      "destination": "Jersey City, NJ, USA",
+      "export_gateway": "DEL",
+      "last_mile": {
+        "carrier": "UPS",
+        "source": "ups_api",
+        "tracking_number": "1Z9X47A20391827577"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "IndoClear Customs Brokers",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "UPS"
+      }
+    },
+    {
+      "shipment_id": "XS2006",
+      "scenario": "Missed connection in Frankfurt, no rebooking information",
+      "seller": {
+        "name": "Pune Tea Traders",
+        "contact": "Rohan Kulkarni",
+        "city": "Pune"
+      },
+      "consumer": {
+        "first_name": "Ethan",
+        "last_name": "Wilson",
+        "city": "Milwaukee",
+        "state": "WI",
+        "phone": "+1-414-555-0129",
+        "email": "ethan.wilson@example.com"
+      },
+      "product": "Darjeeling tea sampler",
+      "declared_value_usd": 35,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-26T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-06",
+      "destination_tz": "-06:00",
+      "origin": "Pune, India",
+      "destination": "Milwaukee, WI, USA",
+      "export_gateway": "BOM",
+      "last_mile": {
+        "carrier": "FedEx",
+        "source": "fedex_api",
+        "tracking_number": "784512093555"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "WestPort Customs Services",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "FedEx"
+      }
+    },
+    {
+      "shipment_id": "XS2007",
+      "scenario": "US customs hold: duty pending (DDP, seller pays)",
+      "seller": {
+        "name": "Moradabad Brass Works",
+        "contact": "Imran Qureshi",
+        "city": "Moradabad"
+      },
+      "consumer": {
+        "first_name": "Grace",
+        "last_name": "Kim",
+        "city": "Stamford",
+        "state": "CT",
+        "phone": "+1-203-555-0161",
+        "email": "grace.kim@example.com"
+      },
+      "product": "Brass wall plate set",
+      "declared_value_usd": 140,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-25T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-06",
+      "destination_tz": "-05:00",
+      "origin": "Moradabad, India",
+      "destination": "Stamford, CT, USA",
+      "export_gateway": "DEL",
+      "last_mile": {
+        "carrier": "UPS",
+        "source": "ups_api",
+        "tracking_number": "1Z9X47A20391827599"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "IndoClear Customs Brokers",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "UPS"
+      }
+    },
+    {
+      "shipment_id": "XS2008",
+      "scenario": "US customs hold: documents required (FDA review)",
+      "seller": {
+        "name": "Ayurveda Roots",
+        "contact": "Neha Joshi",
+        "city": "Mumbai"
+      },
+      "consumer": {
+        "first_name": "Noah",
+        "last_name": "Garcia",
+        "city": "Phoenix",
+        "state": "AZ",
+        "phone": "+1-602-555-0183",
+        "email": "noah.garcia@example.com"
+      },
+      "product": "Ashwagandha and triphala supplement pack",
+      "declared_value_usd": 45,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-26T11:00:00+05:30",
+      "promised_delivery_date": "2026-12-07",
+      "destination_tz": "-07:00",
+      "origin": "Mumbai, India",
+      "destination": "Phoenix, AZ, USA",
+      "export_gateway": "BOM",
+      "last_mile": {
+        "carrier": "FedEx",
+        "source": "fedex_api",
+        "tracking_number": "784512093611"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "WestPort Customs Services",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "FedEx"
+      }
+    },
+    {
+      "shipment_id": "XS2009",
+      "scenario": "Contradictory: FedEx says delivered, then a later hub scan",
+      "seller": {
+        "name": "Bengaluru Craft Studio",
+        "contact": "Kavya Rao",
+        "city": "Bengaluru"
+      },
+      "consumer": {
+        "first_name": "Chloe",
+        "last_name": "Adams",
+        "city": "Denver",
+        "state": "CO",
+        "phone": "+1-303-555-0157",
+        "email": "chloe.adams@example.com"
+      },
+      "product": "Wooden toy train",
+      "declared_value_usd": 52,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-22T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-03",
+      "destination_tz": "-07:00",
+      "origin": "Bengaluru, India",
+      "destination": "Denver, CO, USA",
+      "export_gateway": "BLR",
+      "last_mile": {
+        "carrier": "FedEx",
+        "source": "fedex_api",
+        "tracking_number": "784512093644"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "Deccan Customs Associates",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "FedEx"
+      }
+    },
+    {
+      "shipment_id": "XS2010",
+      "scenario": "Missing data: no flight events, but US customs released it",
+      "seller": {
+        "name": "Delhi Leather Co.",
+        "contact": "Arjun Mehta",
+        "city": "Delhi"
+      },
+      "consumer": {
+        "first_name": "Benjamin",
+        "last_name": "Scott",
+        "city": "Boston",
+        "state": "MA",
+        "phone": "+1-617-555-0115",
+        "email": "benjamin.scott@example.com"
+      },
+      "product": "Leather card wallet set",
+      "declared_value_usd": 40,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-27T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-08",
+      "destination_tz": "-05:00",
+      "origin": "Delhi, India",
+      "destination": "Boston, MA, USA",
+      "export_gateway": "DEL",
+      "last_mile": {
+        "carrier": "UPS",
+        "source": "ups_api",
+        "tracking_number": "1Z9X47A20391827620"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "IndoClear Customs Brokers",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "UPS"
+      }
+    },
+    {
+      "shipment_id": "XS2011",
+      "scenario": "Looks stuck, but the UPS feed hasn't synced for 3 days",
+      "seller": {
+        "name": "Pune Tea Traders",
+        "contact": "Rohan Kulkarni",
+        "city": "Pune"
+      },
+      "consumer": {
+        "first_name": "Mia",
+        "last_name": "Thompson",
+        "city": "Tucson",
+        "state": "AZ",
+        "phone": "+1-520-555-0198",
+        "email": "mia.thompson@example.com"
+      },
+      "product": "Assam tea gift tin set",
+      "declared_value_usd": 50,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-21T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-05",
+      "destination_tz": "-07:00",
+      "origin": "Pune, India",
+      "destination": "Tucson, AZ, USA",
+      "export_gateway": "BOM",
+      "last_mile": {
+        "carrier": "UPS",
+        "source": "ups_api",
+        "tracking_number": "1Z9X47A20391827655"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "WestPort Customs Services",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "UPS"
+      }
+    },
+    {
+      "shipment_id": "XS2012",
+      "scenario": "Delivery exception: address incomplete, recipient action needed",
+      "seller": {
+        "name": "Kerala Spice Co.",
+        "contact": "Anil Menon",
+        "city": "Kochi"
+      },
+      "consumer": {
+        "first_name": "Lucas",
+        "last_name": "Rivera",
+        "city": "Houston",
+        "state": "TX",
+        "phone": "+1-713-555-0146",
+        "email": "lucas.rivera@example.com"
+      },
+      "product": "Masala chai spice kit",
+      "declared_value_usd": 28,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-23T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-04",
+      "destination_tz": "-06:00",
+      "origin": "Kochi, India",
+      "destination": "Houston, TX, USA",
+      "export_gateway": "BOM",
+      "last_mile": {
+        "carrier": "USPS",
+        "source": "usps_api",
+        "tracking_number": "9400111899223344556725"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "WestPort Customs Services",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "USPS"
+      }
+    },
+    {
+      "shipment_id": "XS2013",
+      "scenario": "Booked 4 days ago, never picked up",
+      "seller": {
+        "name": "Pune Tea Traders",
+        "contact": "Rohan Kulkarni",
+        "city": "Pune"
+      },
+      "consumer": {
+        "first_name": "Zoe",
+        "last_name": "Turner",
+        "city": "Austin",
+        "state": "TX",
+        "phone": "+1-512-555-0112",
+        "email": "zoe.turner@example.com"
+      },
+      "product": "Green tea assortment",
+      "declared_value_usd": 32,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-30T10:30:00+05:30",
+      "promised_delivery_date": "2026-12-12",
+      "destination_tz": "-06:00",
+      "origin": "Pune, India",
+      "destination": "Austin, TX, USA",
+      "export_gateway": "BOM",
+      "last_mile": {
+        "carrier": "FedEx",
+        "source": "fedex_api",
+        "tracking_number": "784512093699"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "WestPort Customs Services",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "FedEx"
+      }
+    },
+    {
+      "shipment_id": "XS2014",
+      "scenario": "Healthy but messy: duplicates, mixed timezones, unmapped code, conflicting mirror, late events",
+      "seller": {
+        "name": "Delhi Leather Co.",
+        "contact": "Arjun Mehta",
+        "city": "Delhi"
+      },
+      "consumer": {
+        "first_name": "Nathan",
+        "last_name": "Hughes",
+        "city": "Newark",
+        "state": "NJ",
+        "phone": "+1-973-555-0168",
+        "email": "nathan.hughes@example.com"
+      },
+      "product": "Leather duffel bag",
+      "declared_value_usd": 160,
+      "incoterm": "DDP",
+      "booked_at": "2026-11-28T10:00:00+05:30",
+      "promised_delivery_date": "2026-12-07",
+      "destination_tz": "-05:00",
+      "origin": "Delhi, India",
+      "destination": "Newark, NJ, USA",
+      "export_gateway": "DEL",
+      "last_mile": {
+        "carrier": "FedEx",
+        "source": "fedex_api",
+        "tracking_number": "784512093722"
+      },
+      "partners": {
+        "first_mile": "QuickCollect Logistics",
+        "xindus_india": "Xindus India hub",
+        "india_broker": "IndoClear Customs Brokers",
+        "airline": "Meridian Air Cargo",
+        "us_broker": "Liberty Entry Services",
+        "xindus_us": "Xindus US gateway",
+        "last_mile": "FedEx"
+      }
+    }
+  ]
+}

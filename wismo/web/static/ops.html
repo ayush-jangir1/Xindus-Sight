@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Tower · Xindus</title>
+<link rel="icon" href="/static/brand/xindus-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/xindus.css">
+<style>
+  body { background: radial-gradient(60% 40% at 100% 0%, #e3eefb 0%, transparent 60%), var(--bg); }
+  .wide { width: min(1440px, calc(100% - 48px)); margin: 0 auto; }
+  main { padding: 22px 0 50px; }
+  .topbar .ctrl { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .asof { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .asof svg { width: 15px; height: 15px; }
+  .tiles { grid-template-columns: repeat(5, 1fr); }
+  .tile { cursor: pointer; transition: border-color .15s, transform .15s; }
+  .tile:hover { border-color: #cfd5df; transform: translateY(-1px); }
+  .grid { display: grid; grid-template-columns: 370px 1fr; gap: 20px; margin-top: 20px; align-items: start; }
+  /* list */
+  .list { position: sticky; top: 88px; max-height: calc(100vh - 108px); display: flex; flex-direction: column; overflow: hidden; }
+  .list .lh { padding: 14px 14px 10px; border-bottom: 1px solid var(--line-2); display: grid; gap: 10px; }
+  .list .chips .chip { font-size: 12.5px; padding: 4px 10px; }
+  .list .items { overflow-y: auto; padding: 6px; }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 11px 12px; border-radius: 12px; cursor: pointer; border: 1px solid transparent; transition: background .12s; }
+  .item:hover { background: #f6f8fb; }
+  .item.on { background: var(--blue-50); border-color: var(--blue-100); }
+  .item .id { font-weight: 650; font-size: 14px; }
+  .item .sc { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .item .fl { grid-column: 1 / -1; display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
+  .item .fl span { font-size: 10.5px; font-family: var(--mono); background: #fff; border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; color: var(--muted); }
+  /* detail */
+  .head { padding: 22px 24px; }
+  .head .row1 { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .head h1 { margin: 0; font-size: 24px; letter-spacing: -.025em; font-weight: 720; }
+  .head h1 .mono { font-size: 15px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .head .route { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .head .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-2); }
+  .head .facts .k { font-size: 12px; color: var(--faint); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .head .facts .v { font-size: 14px; font-weight: 600; margin-top: 3px; }
+  .jc { padding: 22px 20px; margin-top: 16px; }
+  .bneck { margin-top: 16px; }
+  .bneck .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .tabwrap { margin-top: 18px; }
+  .pane { padding-top: 18px; }
+  /* messages */
+  .compose { display: flex; gap: 10px; align-items: center; padding: 12px; flex-wrap: wrap; }
+  .compose input { flex: 1; min-width: 220px; height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: inherit; font-size: 14px; outline: none; }
+  .compose input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-50); }
+  .incoming { display: flex; gap: 10px; align-items: center; margin: 14px 2px 12px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+  .incoming .bubble { box-shadow: none; border: 1px solid var(--line); background: var(--wa-out); font-size: 13.5px; }
+  .drafts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .draft { padding: 16px 16px 14px; display: flex; flex-direction: column; }
+  .draft .dh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .draft .to { display: flex; align-items: center; gap: 9px; }
+  .draft .to .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; }
+  .draft .to .ic svg { width: 18px; height: 18px; }
+  .draft .to b { font-size: 14px; display: block; }
+  .draft .to span { font-size: 12px; color: var(--muted); }
+  .draft .txt { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--ink-2); flex: 1; }
+  .src { font-size: 11.5px; font-weight: 600; border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+  .src.llm { background: var(--good-bg); color: var(--good-ink); }
+  .src.template { background: var(--line-2); color: var(--muted); }
+  .src.fallback { background: var(--warning-bg); color: var(--warning-ink); }
+  .sent { cursor: pointer; border-radius: 4px; padding: 1px 1px; transition: background .12s; }
+  .sent:hover { background: #f1f5f9; }
+  .sent.sel { background: #fff3c4; }
+  .cite { font-family: var(--mono); font-size: 10px; color: var(--blue-700); background: var(--blue-50); border-radius: 4px; padding: 0 4px; margin-left: 2px; vertical-align: 2px; }
+  .cite.u { color: #6d28d9; background: #f3e8ff; }
+  .rej { margin-top: 10px; font-size: 12.5px; color: var(--warning-ink); background: var(--warning-bg); border-radius: 8px; padding: 6px 10px; }
+  .rej summary { cursor: pointer; font-weight: 600; }
+  .rej ul { margin: 6px 0 0; padding-left: 18px; }
+  .nodraft { color: var(--muted); font-size: 13.5px; margin-top: 12px; }
+  .evid { margin-top: 14px; padding: 16px 18px; border-left: 3px solid var(--blue); }
+  .evid .f { padding: 8px 0; border-top: 1px solid var(--line-2); font-size: 14px; }
+  .evid .f:first-of-type { border-top: 0; }
+  .evid .ev { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .vis { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; background: var(--line-2); color: var(--muted); margin-right: 6px; font-weight: 600; }
+  .vis.internal { background: #fce9e9; color: var(--critical-ink); }
+  /* timeline */
+  .flags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .flag { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; border-radius: 9px; padding: 6px 10px; }
+  .flag svg { width: 15px; height: 15px; flex: none; }
+  .flag.critical { background: var(--critical-bg); } .flag.critical svg { color: var(--critical); }
+  .flag.warning { background: var(--warning-bg); } .flag.warning svg { color: #c48a00; }
+  .flag.info { background: var(--line-2); color: var(--muted); } .flag.info svg { color: var(--faint); }
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl li { display: grid; grid-template-columns: 170px 18px 1fr; gap: 12px; padding: 0 0 2px; position: relative; }
+  .tl .when { font-size: 12.5px; color: var(--muted); text-align: right; padding-top: 1px; }
+  .tl .rail { position: relative; }
+  .tl .rail::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+  .tl .rail i { position: absolute; left: 3px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px #fff; }
+  .tl li.inf .rail i { background: #fff; border: 2px dashed #b5c0cf; }
+  .tl li.sup .rail i { background: #cbd5e1; }
+  .tl li.exc .rail i { background: var(--serious); }
+  .tl .body { padding-bottom: 16px; }
+  .tl .tx { font-size: 14px; }
+  .tl li.inf .tx { color: var(--muted); font-style: italic; }
+  .tl li.sup .tx { color: var(--faint); text-decoration: line-through; }
+  .tl .ev { font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-top: 2px; }
+  .tl .note { font-size: 12px; color: var(--warning-ink); margin-top: 2px; }
+  .tl li.hit .body { background: #fff8d6; border-radius: 8px; margin-left: -6px; padding-left: 6px; }
+  /* facts + diagnosis */
+  table.ft { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.ft td { border-top: 1px solid var(--line-2); padding: 9px 8px; vertical-align: top; }
+  table.ft tr:first-child td { border-top: 0; }
+  table.ft tr.hit td { background: #fff8d6; }
+  table.ft .e { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+  .kv { display: grid; grid-template-columns: 180px 1fr; gap: 10px 18px; margin: 0; font-size: 14px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; }
+  .empty { padding: 80px 20px; text-align: center; color: var(--muted); }
+  .thinking-card { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 44px 20px; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 1180px) { .grid { grid-template-columns: 1fr; } .list { position: static; max-height: 420px; } .drafts { grid-template-columns: 1fr; } .tiles { grid-template-columns: repeat(2, 1fr); } .head .facts { grid-template-columns: 1fr 1fr; } }
+  #ops-inbox { margin-bottom: 16px; padding: 14px 18px; }
+  #ops-inbox summary { cursor: pointer; }
+  #inbox-count, .notice summary span { color: var(--muted); margin-left: 10px; }
+  .inbox-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+  .notice { padding: 10px 0; border-top: 1px solid var(--line); }
+  .notice blockquote { margin: 10px 0; padding-left: 12px; border-left: 3px solid var(--blue); }
+  .notice small { overflow-wrap: anywhere; }
+  #notice-list { max-height: 420px; overflow-y: auto; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wide inner">
+    <a class="brand" href="/"><img src="/static/brand/xindus-logo.png" alt="Xindus"><span class="divider"></span><span class="product">Control Tower</span></a>
+    <div class="spacer"></div>
+    <div class="ctrl">
+      <span class="asof" id="asof"></span>
+      <span>Replies written by</span>
+      <span class="seg" id="mode"><button data-v="auto" class="on">Auto</button><button data-v="llm" id="mode-llm">AI model</button><button data-v="template">Template</button></span>
+    </div>
+    <a class="back" href="/" id="back"></a>
+  </div>
+</header>
+
+<main class="wide">
+  <details class="card" id="ops-inbox">
+    <summary><strong>Operations inbox</strong><span id="inbox-count"></span></summary>
+    <div class="inbox-controls">
+      <button class="btn" id="scan-fleet">Scan shipments</button>
+      <label><input type="checkbox" id="ops-writer"> Use AI for up to four new notices</label>
+      <label>Status <select id="notice-filter"><option value="all">All</option><option>pending</option>
+        <option>held</option><option>approved</option><option>resolved</option><option>dismissed</option></select></label>
+    </div>
+    <div class="inbox-controls"><b>XS2007 broker demo</b>
+      <button class="btn" data-step="payment">Confirm duty payment</button>
+      <button class="btn" data-step="release">Record customs release</button></div>
+    <p id="inbox-feedback" role="status">Approved drafts stay in the local demo outbox.</p>
+    <div id="notice-list"></div>
+  </details>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="grid">
+    <aside class="card list">
+      <div class="lh">
+        <div class="search"><span id="ic-search"></span><input id="q" placeholder="Search order, product, seller, city"></div>
+        <div class="chips" id="groups"></div>
+      </div>
+      <div class="items" id="items"></div>
+    </aside>
+
+    <section id="detail"><div class="card empty">Select a shipment to see its diagnosis.</div></section>
+  </div>
+</main>
+
+<script src="/static/js/ui.js"></script>
+<script>
+  const { ICONS, $, $$, esc, api, status, journey, sessionId } = UI;
+  $("#back").innerHTML = ICONS.back + "Home";
+  $("#ic-search").innerHTML = ICONS.search;
+
+  const state = { overview: null, group: "all", q: "", sel: null, data: null, resp: null, incoming: null, sender: "consumer",
+                  mode: "auto", tab: "messages", selected: null, sid: sessionId(), llm: false };
+  const GROUPS = { all: "All", attention: "Need attention", data: "Data issues", on_track: "On track", delivered: "Delivered" };
+  const OWNER = { seller: "Seller", partner: "Partner", consumer: "Shopper", xindus_ops: "Xindus ops", none: "No one" };
+  let AI = "AI";
+  const SRC = { llm: ["llm", "AI · verified"], llm_retry: ["llm", "AI · verified on retry"], template: ["template", "Template"],
+                template_fallback: ["fallback", "Template fallback"], fixed: ["template", "Fixed reply"] };
+
+  function tile(ic, tone, label, value, hint, group) {
+    return `<div class="card tile" data-group="${group}"><div class="ic ${tone}">${ICONS[ic]}</div><div><div class="label">${label}</div><div class="value">${value}</div></div></div>`;
+  }
+
+  function renderOverview() {
+    const k = state.overview.kpis;
+    $("#tiles").innerHTML =
+      tile("layers", "blue", "Shipments", k.total, "", "all") +
+      tile("good", "good", "On track or delivered", k.on_track, "", "on_track") +
+      tile("critical", "critical", "Need attention", k.attention, "", "attention") +
+      tile("alert", "warning", "Data issues", k.data_issues, "", "data") +
+      tile("clock", "serious", "Promise at risk", k.promise_risk, "", "attention");
+    renderList();
+  }
+
+  function renderList() {
+    const rows = state.overview.shipments;
+    const counts = Object.fromEntries(Object.keys(GROUPS).map((g) => [g, g === "all" ? rows.length : rows.filter((r) => r.group === g).length]));
+    $("#groups").innerHTML = Object.entries(GROUPS).map(([g, n]) => `<button class="chip ${state.group === g ? "on" : ""}" data-g="${g}">${n} <span class="n">${counts[g]}</span></button>`).join("");
+    const q = state.q.toLowerCase();
+    const list = rows.filter((r) => (state.group === "all" || r.group === state.group) &&
+      (!q || [r.id, r.product, r.seller, r.route, r.scenario].join(" ").toLowerCase().includes(q)));
+    $("#items").innerHTML = list.map((r) => `
+      <div class="item ${state.sel === r.id ? "on" : ""}" data-id="${r.id}">
+        <div class="id">${esc(r.id)} <span class="muted" style="font-weight:500;font-size:12.5px">· ${esc(r.route)}</span></div>
+        <div>${status(r.tone, r.label)}</div>
+        <div class="sc">${esc(r.scenario)}</div>
+        ${r.flags.length ? `<div class="fl">${r.flags.map((f) => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
+      </div>`).join("") || `<div class="muted" style="padding:20px;text-align:center">No shipments match.</div>`;
+  }
+
+  async function select(id) {
+    state.sel = id; state.selected = null; state.resp = null; state.sid = sessionId();
+    renderList();
+    state.data = await api("/api/ops/shipment/" + id);
+    const url = new URL(location.href); url.searchParams.set("shipment", id); history.replaceState(null, "", url);
+    renderDetail();
+    runMessage(`Where is my order ${id}?`, "consumer", "template");
+  }
+
+  // The real steps behind a reply, shown while the server works (ms after clicking Run).
+  const OPS_THINKING = [
+    [0, "Rebuilding the timeline from partner events…"],
+    [700, "Diagnosing: comparing each step with its time limit…"],
+    [1500, "Writing the three drafts…"],
+    [7000, "Checking every sentence against the facts…"],
+    [14000, "Almost there…"],
+  ];
+
+  async function runMessage(text, sender, mode) {
+    state.incoming = { text, sender }; state.resp = "loading"; state.selected = null; state.thinkLabel = null;
+    renderPane();
+    const timers = OPS_THINKING.slice(1).map(([ms, t]) => setTimeout(() => {
+      state.thinkLabel = t; const el = $("#think-label"); if (el) el.textContent = t;
+    }, ms));
+    const started = Date.now();
+    try {
+      state.resp = await api("/api/chat", { session_id: state.sid, message: text, view: "ops", sender, mode: mode || state.mode });
+    } catch (e) { state.resp = { error: e.message }; }
+    await new Promise((ok) => setTimeout(ok, Math.max(0, 600 - (Date.now() - started))));
+    timers.forEach(clearTimeout);
+    renderPane();
+  }
+
+  function renderDetail() {
+    const x = state.data, d = x.diagnosis, s = x.shipment, b = d.bottleneck;
+    const owner = OWNER[d.action_owner] || d.action_owner;
+    let bn = "";
+    if (b) {
+      const tone = x.tone === "good" ? "info" : x.tone;
+      bn = `<div class="callout ${tone} bneck">${ICONS[x.tone] || ICONS.info}<div style="flex:1">
+        <b>Bottleneck: ${esc(b.stage_label)}</b> · held by ${esc(b.holder_name)}<div>${esc(b.reason[0].toUpperCase() + b.reason.slice(1))}.</div>
+        <div class="meta">
+          ${b.hours_waiting != null ? `<span class="tag">${ICONS.clock}${esc(b.hours_waiting)} h waiting</span>` : ""}
+          ${b.max_hours ? `<span class="tag">limit ${esc(b.max_hours)} h</span>` : ""}
+          ${b.overdue_hours ? `<span class="tag" style="background:#fff">${esc(b.overdue_hours)} h overdue</span>` : ""}
+          <span class="tag blue">${ICONS.user}Action owner: ${esc(owner)}</span>
+          ${b.rule_id ? `<span class="tag">rule ${esc(b.rule_id)}</span>` : ""}
+          <span class="tag mono">${esc(b.evidence.join(", "))}</span>
+        </div></div></div>`;
+    }
+    $("#detail").innerHTML = `
+      <div class="card head">
+        <div class="row1">
+          <div><h1>${esc(s.product)}<span class="mono">${esc(s.id)}</span></h1>
+            <div class="route">${esc(s.route)} · ${esc(s.seller)} → ${esc(s.customer)}</div></div>
+          ${status(x.tone, x.label, "lg")}
+        </div>
+        <div class="facts">
+          <div><div class="k">Stage</div><div class="v">${esc(d.stage_label[0].toUpperCase() + d.stage_label.slice(1))}</div></div>
+          <div><div class="k">Held by</div><div class="v">${esc(d.holder_name)}</div></div>
+          <div><div class="k">Promised</div><div class="v">${esc(x.promised)} ${status(x.promise_tone, x.promise_label)}</div></div>
+          <div><div class="k">Carrier</div><div class="v">${esc(s.carrier)} <span class="mono muted">${esc(s.tracking)}</span></div></div>
+        </div>
+      </div>
+      <div class="card jc">${journey(x.journey)}</div>
+      ${bn}
+      <div class="tabwrap">
+        <div class="tabs" id="tabs">
+          <button data-t="messages">${ICONS.mail}Messages</button>
+          <button data-t="timeline">${ICONS.list}Timeline &amp; data quality</button>
+          <button data-t="facts">${ICONS.file}Fact sheet</button>
+          <button data-t="diagnosis">${ICONS.radar}Diagnosis</button>
+        </div>
+        <div class="pane" id="pane"></div>
+      </div>`;
+    renderPane();
+  }
+
+  function factById(id) {
+    const f = state.data.facts;
+    return f.facts.find((x) => x.id === id) || f.unknowns.find((u) => u.id === id);
+  }
+  function selection() {
+    const facts = new Set(state.selected?.fact_ids || []), events = new Set();
+    facts.forEach((id) => (factById(id)?.evidence || []).forEach((e) => events.add(e)));
+    return { facts, events };
+  }
+
+  function renderPane() {
+    if (!$("#pane")) return;
+    $$("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === state.tab));
+    $("#pane").innerHTML = { messages: paneMessages, timeline: paneTimeline, facts: paneFacts, diagnosis: paneDiagnosis }[state.tab]();
+  }
+
+  function paneMessages() {
+    const sid = state.data.shipment.id;
+    let html = `<div class="card compose">
+      <span class="seg" id="sender"><button data-v="consumer" class="${state.sender === "consumer" ? "on" : ""}">From shopper</button><button data-v="seller" class="${state.sender === "seller" ? "on" : ""}">From seller</button></span>
+      <input id="msg" placeholder="Try an incoming message, e.g. Will ${esc(sid)} arrive by Friday?">
+      <button class="btn primary sm" id="go">${ICONS.send}Run</button>
+    </div>`;
+    const r = state.resp;
+    if (state.incoming) html += `<div class="incoming">Incoming from the ${state.incoming.sender === "seller" ? "seller" : "shopper"}: <span class="bubble">${esc(state.incoming.text)}</span></div>`;
+    if (r === "loading") return html + `<div class="card thinking-card"><span class="spinner"></span><span id="think-label">${esc(state.thinkLabel || OPS_THINKING[0][1])}</span></div>`;
+    if (!r) return html;
+    if (r.error) return html + `<div class="callout critical">${ICONS.critical}<div>${esc(r.error)}</div></div>`;
+    if (r.route !== "answer") return html + `<div class="card pad"><b>Fixed reply</b> (${esc(r.route.replace(/_/g, " "))}, ${AI} not called)<div class="quote" style="margin-top:10px">${esc(r.reply)}</div></div>`;
+    if (r.llm_error) html += `<div class="callout warning" style="margin-bottom:12px">${ICONS.warning}<div>${AI} unavailable (${esc(r.llm_error)}). Template replies used.</div></div>`;
+    const cards = [
+      ["consumer", "To the shopper", "chat", "good", "Chat reply"],
+      ["seller", "To the seller", "store", "saffron", "Seller Hub"],
+      ["partner", r.drafts.partner ? `To ${r.drafts.partner.addressee}` : "To the partner", "truck", "blue", "Partner holding the parcel"],
+    ];
+    html += `<div class="drafts">`;
+    for (const [aud, title, ic, tone, sub] of cards) {
+      const dr = r.drafts[aud];
+      html += `<div class="card draft"><div class="dh"><div class="to"><div class="ic ${tone}">${ICONS[ic]}</div><div><b>${esc(title)}</b><span>${esc(sub)} · ${aud === r.sender ? "sent as the reply" : "draft"}</span></div></div>`;
+      if (!dr) { html += `</div><div class="nodraft">No partner action needed for this shipment, so no message is drafted.</div></div>`; continue; }
+      const [cls, label] = SRC[dr.source] || ["template", dr.source];
+      html += `<span class="src ${cls}">${label}</span></div><div class="txt">${dr.draft.sentences.map((s, i) => {
+        const sel = state.selected && state.selected.aud === aud && state.selected.i === i ? "sel" : "";
+        const cites = s.fact_ids.map((id) => `<span class="cite ${id.startsWith("U") ? "u" : ""}">${esc(id)}</span>`).join("");
+        return `<span class="sent ${sel}" data-aud="${aud}" data-i="${i}">${esc(s.text)}${cites}</span> `;
+      }).join("")}</div>`;
+      if (dr.rejected_violations?.length) html += `<details class="rej"><summary>${AI}'s draft was rejected ${dr.rejected_violations.length}× by the checks</summary><ul>${dr.rejected_violations.map((v) => `<li>${esc(v.code)}: ${esc(v.message)}</li>`).join("")}</ul></details>`;
+      html += `</div>`;
+    }
+    html += `</div>`;
+    html += `<div class="card evid"><b>Evidence</b> <span class="muted" style="font-size:13.5px">Click a sentence to see its sources.</span>`;
+    if (state.selected) {
+      if (!state.selected.fact_ids.length) html += `<div class="f muted">Greeting or closing: no facts cited.</div>`;
+      for (const id of state.selected.fact_ids) {
+        const f = factById(id); if (!f) continue;
+        const evs = (f.evidence || []).map((e) => {
+          const t = state.data.diagnosis.timeline.find((x) => x.evidence.includes(e));
+          return `<div class="ev">↳ ${esc(e)}${t ? ` · ${esc(t.source)} · ${esc(t.when || "inferred")} · ${esc(t.text)}` : ""}</div>`;
+        }).join("");
+        html += `<div class="f"><span class="cite ${id.startsWith("U") ? "u" : ""}">${esc(id)}</span> <span class="vis ${f.visibility}">${esc(f.visibility)}</span>${id.startsWith("U") ? "We don't yet know " : ""}${esc(f.text)}${f.rule_id ? `<span class="ev"> · rule ${esc(f.rule_id)}</span>` : ""}${evs}</div>`;
+      }
+    }
+    return html + `</div>`;
+  }
+
+  function paneTimeline() {
+    const d = state.data.diagnosis, { events } = selection();
+    const flagIc = { critical: ICONS.critical, warning: ICONS.warning, info: ICONS.info };
+    const flags = d.flags.map((f) => `<span class="flag ${f.severity}" title="${esc(f.evidence.join(", "))}">${flagIc[f.severity]}<span><b>${esc(f.code)}</b> · ${esc(f.message)}</span></span>`).join("");
+    const exc = ["EXPORT_HOLD", "IMPORT_HOLD", "CONNECTION_MISSED", "DELIVERY_EXCEPTION"];
+    const items = d.timeline.map((e) => `
+      <li class="${e.inferred ? "inf" : ""} ${e.superseded ? "sup" : ""} ${exc.includes(e.type) ? "exc" : ""} ${e.evidence.some((x) => events.has(x)) ? "hit" : ""}">
+        <div class="when">${esc(e.when || "time unknown")}</div><div class="rail"><i></i></div>
+        <div class="body"><div class="tx">${esc(e.text)}</div>
+          <div class="ev">${esc(e.source || "inferred")}${e.evidence.length ? " · " + esc(e.evidence.join(", ")) : ""}</div>
+          ${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</div></li>`).join("");
+    return `<div class="card pad" style="margin-bottom:14px"><h3 style="margin-bottom:12px">Data-quality flags</h3><div class="flags">${flags || '<span class="muted">No issues: every partner reported cleanly.</span>'}</div></div>
+      <div class="card pad"><h3 style="margin-bottom:16px">Rebuilt timeline</h3><ul class="tl">${items}</ul></div>`;
+  }
+
+  function paneFacts() {
+    const fs = state.data.facts, { facts } = selection();
+    const rows = fs.facts.map((f) => `<tr class="${facts.has(f.id) ? "hit" : ""}"><td><span class="cite">${esc(f.id)}</span></td><td><span class="vis ${f.visibility}">${esc(f.visibility)}</span></td><td>${esc(f.text)}</td><td class="e">${esc(f.evidence.join(", "))}${f.rule_id ? " · " + esc(f.rule_id) : ""}</td></tr>`).join("");
+    const unk = fs.unknowns.map((u) => `<tr class="${facts.has(u.id) ? "hit" : ""}"><td><span class="cite u">${esc(u.id)}</span></td><td><span class="vis">${u.must_disclose ? "must say" : "optional"}</span></td><td>We don't yet know ${esc(u.text)}.</td><td></td></tr>`).join("");
+    return `<div class="card pad"><p class="muted" style="margin:0 0 12px;font-size:13.5px">What the AI sees.</p><table class="ft">${rows}${unk}</table></div>`;
+  }
+
+  function paneDiagnosis() {
+    const d = state.data.diagnosis;
+    const row = (k, v) => (v ? `<dt>${k}</dt><dd>${v}</dd>` : "");
+    return `<div class="card pad"><dl class="kv">
+      ${row("Status", `${esc(d.status)} · ${esc(d.status_label)}`)}
+      ${row("Stage", esc(d.stage_label))}
+      ${row("Held by", `${esc(d.holder_name)} <span class="mono muted">(${esc(d.holder_role)})</span>`)}
+      ${row("Time at stage", d.hours_at_stage != null ? `${d.hours_at_stage} h · expected ${d.expected_hours} h · max ${d.max_hours} h · rule ${esc(d.rule_id)}` : "")}
+      ${row("Next step", esc(d.next_step))}
+      ${row("Action owner", esc(OWNER[d.action_owner] || d.action_owner))}
+      ${row("Seller action", esc(d.seller_action))}
+      ${row("Shopper action", esc(d.consumer_action))}
+      ${row("Partner ask", d.partner_ask ? `<b>${esc(d.partner_ask.partner_name)}</b>: ${esc(d.partner_ask.ask)}` : "")}
+      ${row("Promise", `${esc(d.promise.promised_date)} → ${esc(d.promise.state)}`)}
+      ${row("Holder's data feed", d.holder_feed_source ? `${esc(d.holder_feed_source)} · last sync ${esc(d.holder_feed_synced_at || "never")}` : "")}
+      ${row("Unknowns", d.unknowns.map((u) => `<div>${esc(u.id)}${u.must_disclose ? " <b>(must say)</b>" : ""}: ${esc(u.text)}</div>`).join("") || "None")}
+    </dl></div>`;
+  }
+
+  // ---------- events
+  document.addEventListener("click", (e) => {
+    const it = e.target.closest(".item"); if (it) { select(it.dataset.id); return; }
+    const g = e.target.closest("[data-g]"); if (g) { state.group = g.dataset.g; renderList(); return; }
+    const t = e.target.closest(".tile[data-group]"); if (t) { state.group = t.dataset.group; renderList(); return; }
+    const tab = e.target.closest("#tabs button"); if (tab) { state.tab = tab.dataset.t; renderPane(); return; }
+    const sent = e.target.closest(".sent");
+    if (sent) {
+      const s = state.resp.drafts[sent.dataset.aud].draft.sentences[+sent.dataset.i];
+      state.selected = { aud: sent.dataset.aud, i: +sent.dataset.i, fact_ids: s.fact_ids }; renderPane(); return;
+    }
+    const sb = e.target.closest("#sender button"); if (sb) { state.sender = sb.dataset.v; $$("#sender button").forEach((x) => x.classList.toggle("on", x === sb)); return; }
+    if (e.target.closest("#go")) { const v = $("#msg").value.trim(); if (v) runMessage(v, state.sender); return; }
+    const mb = e.target.closest("#mode button");
+    if (mb && !mb.disabled) { state.mode = mb.dataset.v; $$("#mode button").forEach((x) => x.classList.toggle("on", x === mb)); }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "msg") { const v = e.target.value.trim(); if (v) runMessage(v, state.sender); } });
+  $("#q").addEventListener("input", (e) => { state.q = e.target.value; renderList(); });
+
+  document.addEventListener("shipment-updated", async () => {
+    state.overview = await api("/api/ops/overview");
+    renderOverview();
+    renderList();
+    if (state.sel) await select(state.sel);
+  });
+  (async function init() {
+    const [cfg, ov] = await Promise.all([api("/api/config"), api("/api/ops/overview")]);
+    state.overview = ov; state.llm = cfg.llm_available;
+    $("#asof").innerHTML = ICONS.clock + "Data as of " + esc(ov.as_of);
+    AI = cfg.llm_name; $("#mode-llm").textContent = AI;
+    SRC.llm = ["llm", `${AI} · verified`]; SRC.llm_retry = ["llm", `${AI} · verified on retry`];
+    if (!cfg.llm_available) { $("#mode-llm").disabled = true; $("#mode-llm").title = "Add GEMMA_API_KEY (or ANTHROPIC_API_KEY) to .env"; }
+    renderOverview();
+    const want = new URL(location.href).searchParams.get("shipment") || "XS2007";
+    select(ov.shipments.some((s) => s.id === want) ? want : ov.shipments[0].id);
+  })();
+</script>
+<script src="/static/js/inbox.js"></script>
+</body>
+</html>

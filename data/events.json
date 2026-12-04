@@ -1,0 +1,2253 @@
+[
+  {
+    "event_id": "ev_XS1001_01",
+    "shipment_id": "XS1001",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-22T10:15:00+05:30",
+    "received_at": "2026-11-22T05:09:00Z",
+    "location": "Jaipur, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1001_02",
+    "shipment_id": "XS1001",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-23T16:40:00+05:30",
+    "received_at": "2026-11-23T11:34:00Z",
+    "location": "Jaipur, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1001_03",
+    "shipment_id": "XS1001",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-24T09:05:00+05:30",
+    "received_at": "2026-11-24T03:59:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1001_04",
+    "shipment_id": "XS1001",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-24T14:30:00+05:30",
+    "received_at": "2026-11-24T09:24:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1001_05",
+    "shipment_id": "XS1001",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-25T11:20:00+05:30",
+    "received_at": "2026-11-25T06:14:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1001_06",
+    "shipment_id": "XS1001",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-26T02:10:00Z",
+    "received_at": "2026-11-26T02:34:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {
+      "flight": "MC 101",
+      "from": "DEL",
+      "to": "JFK"
+    }
+  },
+  {
+    "event_id": "ev_XS1001_07",
+    "shipment_id": "XS1001",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-26T18:10:00Z",
+    "received_at": "2026-11-26T18:34:00Z",
+    "location": "New York, US (JFK)",
+    "details": {
+      "flight": "MC 101"
+    }
+  },
+  {
+    "event_id": "ev_XS1001_08",
+    "shipment_id": "XS1001",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-11-27T10:00:00-05:00",
+    "received_at": "2026-11-27T15:24:00Z",
+    "location": "New York, US (JFK)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1001_09",
+    "shipment_id": "XS1001",
+    "source": "xindus_ops",
+    "raw_code": "HANDOVER_LM",
+    "event_time": "2026-11-27T17:30:00-05:00",
+    "received_at": "2026-11-27T22:54:00Z",
+    "location": "New York, US (JFK)",
+    "details": {
+      "carrier": "UPS",
+      "tracking_number": "1Z9X47A20391827364"
+    }
+  },
+  {
+    "event_id": "ev_XS1001_10",
+    "shipment_id": "XS1001",
+    "source": "ups_api",
+    "raw_code": "OR",
+    "event_time": "2026-11-27T21:15:00-05:00",
+    "received_at": "2026-11-28T02:39:00Z",
+    "location": "Jamaica, NY",
+    "details": {
+      "desc": "Origin scan"
+    }
+  },
+  {
+    "event_id": "ev_XS1001_11",
+    "shipment_id": "XS1001",
+    "source": "ups_api",
+    "raw_code": "IT",
+    "event_time": "2026-11-28T06:40:00-05:00",
+    "received_at": "2026-11-28T12:04:00Z",
+    "location": "Secaucus, NJ",
+    "details": {
+      "desc": "Arrived at UPS facility"
+    }
+  },
+  {
+    "event_id": "ev_XS1001_12",
+    "shipment_id": "XS1001",
+    "source": "ups_api",
+    "raw_code": "OFD",
+    "event_time": "2026-11-28T08:05:00-05:00",
+    "received_at": "2026-11-28T13:29:00Z",
+    "location": "Brooklyn, NY",
+    "details": {
+      "desc": "Out for delivery"
+    }
+  },
+  {
+    "event_id": "ev_XS1001_13",
+    "shipment_id": "XS1001",
+    "source": "ups_api",
+    "raw_code": "DL",
+    "event_time": "2026-11-28T14:22:00-05:00",
+    "received_at": "2026-11-28T19:46:00Z",
+    "location": "Brooklyn, NY",
+    "details": {
+      "desc": "Delivered: front door"
+    }
+  },
+  {
+    "event_id": "ev_XS1002_01",
+    "shipment_id": "XS1002",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-23T11:00:00+05:30",
+    "received_at": "2026-11-23T05:54:00Z",
+    "location": "Kochi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1002_02",
+    "shipment_id": "XS1002",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-24T15:30:00+05:30",
+    "received_at": "2026-11-24T10:24:00Z",
+    "location": "Kochi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1002_03",
+    "shipment_id": "XS1002",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-25T08:00:00+05:30",
+    "received_at": "2026-11-25T02:54:00Z",
+    "location": "Mumbai, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1002_04",
+    "shipment_id": "XS1002",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-25T12:00:00+05:30",
+    "received_at": "2026-11-25T06:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1002_05",
+    "shipment_id": "XS1002",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-26T18:45:00+05:30",
+    "received_at": "2026-11-26T13:39:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1002_06",
+    "shipment_id": "XS1002",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-27T03:30:00Z",
+    "received_at": "2026-11-27T03:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {
+      "flight": "MC 220",
+      "from": "BOM",
+      "to": "DXB"
+    }
+  },
+  {
+    "event_id": "ev_XS1002_07",
+    "shipment_id": "XS1002",
+    "source": "airline_api",
+    "raw_code": "RCF",
+    "event_time": "2026-11-27T06:35:00Z",
+    "received_at": "2026-11-27T06:59:00Z",
+    "location": "Dubai, AE (DXB)",
+    "details": {
+      "flight": "MC 220"
+    }
+  },
+  {
+    "event_id": "ev_XS1002_08",
+    "shipment_id": "XS1002",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-27T09:15:00Z",
+    "received_at": "2026-11-27T09:39:00Z",
+    "location": "Dubai, AE (DXB)",
+    "details": {
+      "flight": "MC 330",
+      "from": "DXB",
+      "to": "ORD"
+    }
+  },
+  {
+    "event_id": "ev_XS1002_09",
+    "shipment_id": "XS1002",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-27T23:20:00Z",
+    "received_at": "2026-11-27T23:44:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {
+      "flight": "MC 330"
+    }
+  },
+  {
+    "event_id": "ev_XS1002_10",
+    "shipment_id": "XS1002",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-11-28T11:10:00-06:00",
+    "received_at": "2026-11-28T17:34:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1002_11",
+    "shipment_id": "XS1002",
+    "source": "xindus_ops",
+    "raw_code": "HANDOVER_LM",
+    "event_time": "2026-11-28T18:00:00-06:00",
+    "received_at": "2026-11-29T00:24:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {
+      "carrier": "USPS",
+      "tracking_number": "9400111899223344556677"
+    }
+  },
+  {
+    "event_id": "ev_XS1002_12",
+    "shipment_id": "XS1002",
+    "source": "usps_api",
+    "raw_code": "Accepted at USPS Origin Facility",
+    "event_time": "2026-11-28T20:30:00-06:00",
+    "received_at": "2026-11-29T02:54:00Z",
+    "location": "Chicago, IL",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1002_13",
+    "shipment_id": "XS1002",
+    "source": "usps_api",
+    "raw_code": "Arrived at USPS Regional Facility",
+    "event_time": "2026-11-29T07:10:00-06:00",
+    "received_at": "2026-11-29T13:34:00Z",
+    "location": "Palatine, IL",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1002_14",
+    "shipment_id": "XS1002",
+    "source": "usps_api",
+    "raw_code": "Out for Delivery",
+    "event_time": "2026-11-30T07:45:00-06:00",
+    "received_at": "2026-11-30T14:09:00Z",
+    "location": "Chicago, IL",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1002_15",
+    "shipment_id": "XS1002",
+    "source": "usps_api",
+    "raw_code": "Delivered, In/At Mailbox",
+    "event_time": "2026-11-30T13:05:00-06:00",
+    "received_at": "2026-11-30T19:29:00Z",
+    "location": "Chicago, IL",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1003_01",
+    "shipment_id": "XS1003",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-25T10:00:00+05:30",
+    "received_at": "2026-11-25T04:54:00Z",
+    "location": "Moradabad, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1003_02",
+    "shipment_id": "XS1003",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-26T14:00:00+05:30",
+    "received_at": "2026-11-26T08:54:00Z",
+    "location": "Moradabad, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1003_03",
+    "shipment_id": "XS1003",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-27T08:30:00+05:30",
+    "received_at": "2026-11-27T03:24:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1003_04",
+    "shipment_id": "XS1003",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-27T13:00:00+05:30",
+    "received_at": "2026-11-27T07:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1003_05",
+    "shipment_id": "XS1003",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-28T12:15:00+05:30",
+    "received_at": "2026-11-28T07:09:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1003_06",
+    "shipment_id": "XS1003",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-29T01:40:00Z",
+    "received_at": "2026-11-29T02:04:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {
+      "flight": "MC 115",
+      "from": "DEL",
+      "to": "ORD"
+    }
+  },
+  {
+    "event_id": "ev_XS1003_07",
+    "shipment_id": "XS1003",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-29T16:45:00Z",
+    "received_at": "2026-11-29T17:09:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {
+      "flight": "MC 115"
+    }
+  },
+  {
+    "event_id": "ev_XS1003_08",
+    "shipment_id": "XS1003",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-11-30T09:30:00-06:00",
+    "received_at": "2026-11-30T15:54:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1003_09",
+    "shipment_id": "XS1003",
+    "source": "xindus_ops",
+    "raw_code": "HANDOVER_LM",
+    "event_time": "2026-11-30T16:00:00-06:00",
+    "received_at": "2026-11-30T22:24:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {
+      "carrier": "FedEx",
+      "tracking_number": "784512093317"
+    }
+  },
+  {
+    "event_id": "ev_XS1003_10",
+    "shipment_id": "XS1003",
+    "source": "fedex_api",
+    "raw_code": "PU",
+    "event_time": "2026-11-30T19:20:00-06:00",
+    "received_at": "2026-12-01T01:44:00Z",
+    "location": "Chicago, IL",
+    "details": {
+      "desc": "Picked up"
+    }
+  },
+  {
+    "event_id": "ev_XS1003_11",
+    "shipment_id": "XS1003",
+    "source": "fedex_api",
+    "raw_code": "AR",
+    "event_time": "2026-12-01T05:10:00-06:00",
+    "received_at": "2026-12-01T11:34:00Z",
+    "location": "Memphis, TN",
+    "details": {
+      "desc": "Arrived at FedEx hub"
+    }
+  },
+  {
+    "event_id": "ev_XS1003_12",
+    "shipment_id": "XS1003",
+    "source": "fedex_api",
+    "raw_code": "DP",
+    "event_time": "2026-12-02T22:40:00-06:00",
+    "received_at": "2026-12-03T05:04:00Z",
+    "location": "Memphis, TN",
+    "details": {
+      "desc": "Departed FedEx hub"
+    }
+  },
+  {
+    "event_id": "ev_XS1003_13",
+    "shipment_id": "XS1003",
+    "source": "fedex_api",
+    "raw_code": "AR",
+    "event_time": "2026-12-04T04:50:00-06:00",
+    "received_at": "2026-12-04T11:14:00Z",
+    "location": "Dallas, TX",
+    "details": {
+      "desc": "Arrived at FedEx local facility"
+    }
+  },
+  {
+    "event_id": "ev_XS1004_01",
+    "shipment_id": "XS1004",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-12-03T11:30:00+05:30",
+    "received_at": "2026-12-03T06:24:00Z",
+    "location": "Bengaluru, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1004_02",
+    "shipment_id": "XS1004",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-12-04T17:45:00+05:30",
+    "received_at": "2026-12-04T12:39:00Z",
+    "location": "Bengaluru, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1005_01",
+    "shipment_id": "XS1005",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-29T10:00:00+05:30",
+    "received_at": "2026-11-29T04:54:00Z",
+    "location": "Chennai, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1005_02",
+    "shipment_id": "XS1005",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-30T15:20:00+05:30",
+    "received_at": "2026-11-30T10:14:00Z",
+    "location": "Chennai, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1005_03",
+    "shipment_id": "XS1005",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-12-01T11:00:00+05:30",
+    "received_at": "2026-12-01T05:54:00Z",
+    "location": "Chennai, IN (MAA)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1005_04",
+    "shipment_id": "XS1005",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-12-02T16:30:00+05:30",
+    "received_at": "2026-12-02T11:24:00Z",
+    "location": "Chennai, IN (MAA)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1005_05",
+    "shipment_id": "XS1005",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-12-04T06:10:00Z",
+    "received_at": "2026-12-04T06:34:00Z",
+    "location": "Chennai, IN (MAA)",
+    "details": {
+      "flight": "MC 455",
+      "from": "MAA",
+      "to": "LAX"
+    }
+  },
+  {
+    "event_id": "ev_XS1005_06",
+    "shipment_id": "XS1005",
+    "source": "xindus_ops",
+    "raw_code": "FLT_DEP",
+    "event_time": "2026-12-04T11:52:00+05:30",
+    "received_at": "2026-12-04T06:46:00Z",
+    "location": "Chennai, IN (MAA)",
+    "details": {
+      "flight": "MC 455"
+    }
+  },
+  {
+    "event_id": "ev_XS1006_01",
+    "shipment_id": "XS1006",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-29T12:00:00+05:30",
+    "received_at": "2026-11-29T06:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1006_02",
+    "shipment_id": "XS1006",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-30T15:00:00+05:30",
+    "received_at": "2026-11-30T09:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1006_03",
+    "shipment_id": "XS1006",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-30T20:00:00+05:30",
+    "received_at": "2026-11-30T14:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1006_04",
+    "shipment_id": "XS1006",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-12-01T11:30:00+05:30",
+    "received_at": "2026-12-01T06:24:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1006_05",
+    "shipment_id": "XS1006",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-12-02T10:00:00+05:30",
+    "received_at": "2026-12-02T04:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1006_06",
+    "shipment_id": "XS1006",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-12-03T05:30:00Z",
+    "received_at": "2026-12-03T05:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {
+      "flight": "MC 101",
+      "from": "DEL",
+      "to": "JFK"
+    }
+  },
+  {
+    "event_id": "ev_XS1006_07",
+    "shipment_id": "XS1006",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-12-03T21:30:00Z",
+    "received_at": "2026-12-03T21:54:00Z",
+    "location": "New York, US (JFK)",
+    "details": {
+      "flight": "MC 101"
+    }
+  },
+  {
+    "event_id": "ev_XS1006_08",
+    "shipment_id": "XS1006",
+    "source": "us_broker_api",
+    "raw_code": "ENTRY_FILED",
+    "event_time": "2026-12-03T19:00:00-05:00",
+    "received_at": "2026-12-04T00:24:00Z",
+    "location": "New York, US (JFK)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1007_01",
+    "shipment_id": "XS1007",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-25T09:30:00+05:30",
+    "received_at": "2026-11-25T04:24:00Z",
+    "location": "Jaipur, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1007_02",
+    "shipment_id": "XS1007",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-26T14:10:00+05:30",
+    "received_at": "2026-11-26T09:04:00Z",
+    "location": "Jaipur, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1007_03",
+    "shipment_id": "XS1007",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-27T09:40:00+05:30",
+    "received_at": "2026-11-27T04:34:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1007_04",
+    "shipment_id": "XS1007",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-27T15:00:00+05:30",
+    "received_at": "2026-11-27T09:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1007_05",
+    "shipment_id": "XS1007",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-28T12:30:00+05:30",
+    "received_at": "2026-11-28T07:24:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1007_06",
+    "shipment_id": "XS1007",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-29T02:00:00Z",
+    "received_at": "2026-11-29T02:24:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {
+      "flight": "MC 101",
+      "from": "DEL",
+      "to": "JFK"
+    }
+  },
+  {
+    "event_id": "ev_XS1007_07",
+    "shipment_id": "XS1007",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-29T18:00:00Z",
+    "received_at": "2026-11-29T18:24:00Z",
+    "location": "New York, US (JFK)",
+    "details": {
+      "flight": "MC 101"
+    }
+  },
+  {
+    "event_id": "ev_XS1007_08",
+    "shipment_id": "XS1007",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-11-30T10:30:00-05:00",
+    "received_at": "2026-11-30T15:54:00Z",
+    "location": "New York, US (JFK)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1007_09",
+    "shipment_id": "XS1007",
+    "source": "xindus_ops",
+    "raw_code": "HANDOVER_LM",
+    "event_time": "2026-11-30T16:45:00-05:00",
+    "received_at": "2026-11-30T22:09:00Z",
+    "location": "New York, US (JFK)",
+    "details": {
+      "carrier": "UPS",
+      "tracking_number": "1Z9X47A20391827455"
+    }
+  },
+  {
+    "event_id": "ev_XS1007_10",
+    "shipment_id": "XS1007",
+    "source": "ups_api",
+    "raw_code": "OR",
+    "event_time": "2026-11-30T20:10:00-05:00",
+    "received_at": "2026-12-01T01:34:00Z",
+    "location": "Jamaica, NY",
+    "details": {
+      "desc": "Origin scan"
+    }
+  },
+  {
+    "event_id": "ev_XS1007_11",
+    "shipment_id": "XS1007",
+    "source": "ups_api",
+    "raw_code": "IT",
+    "event_time": "2026-12-02T03:15:00-05:00",
+    "received_at": "2026-12-02T08:39:00Z",
+    "location": "Philadelphia, PA",
+    "details": {
+      "desc": "Arrived at UPS facility"
+    }
+  },
+  {
+    "event_id": "ev_XS1007_12",
+    "shipment_id": "XS1007",
+    "source": "ups_api",
+    "raw_code": "OFD",
+    "event_time": "2026-12-04T08:10:00-05:00",
+    "received_at": "2026-12-04T13:34:00Z",
+    "location": "Philadelphia, PA",
+    "details": {
+      "desc": "Out for delivery"
+    }
+  },
+  {
+    "event_id": "ev_XS1008_01",
+    "shipment_id": "XS1008",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-18T10:00:00+05:30",
+    "received_at": "2026-11-18T04:54:00Z",
+    "location": "Chennai, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1008_02",
+    "shipment_id": "XS1008",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-19T16:00:00+05:30",
+    "received_at": "2026-11-19T10:54:00Z",
+    "location": "Chennai, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1008_03",
+    "shipment_id": "XS1008",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-20T11:00:00+05:30",
+    "received_at": "2026-11-20T05:54:00Z",
+    "location": "Chennai, IN (MAA)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1008_04",
+    "shipment_id": "XS1008",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-23T15:00:00+05:30",
+    "received_at": "2026-11-23T09:54:00Z",
+    "location": "Chennai, IN (MAA)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1008_05",
+    "shipment_id": "XS1008",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-24T04:00:00Z",
+    "received_at": "2026-11-24T04:24:00Z",
+    "location": "Chennai, IN (MAA)",
+    "details": {
+      "flight": "MC 455",
+      "from": "MAA",
+      "to": "LAX"
+    }
+  },
+  {
+    "event_id": "ev_XS1008_06",
+    "shipment_id": "XS1008",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-25T02:00:00Z",
+    "received_at": "2026-11-25T02:24:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {
+      "flight": "MC 455"
+    }
+  },
+  {
+    "event_id": "ev_XS1008_07",
+    "shipment_id": "XS1008",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-11-26T11:00:00-08:00",
+    "received_at": "2026-11-26T19:24:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS1008_08",
+    "shipment_id": "XS1008",
+    "source": "xindus_ops",
+    "raw_code": "HANDOVER_LM",
+    "event_time": "2026-11-26T16:00:00-08:00",
+    "received_at": "2026-11-27T00:24:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {
+      "carrier": "FedEx",
+      "tracking_number": "784512093488"
+    }
+  },
+  {
+    "event_id": "ev_XS1008_09",
+    "shipment_id": "XS1008",
+    "source": "fedex_api",
+    "raw_code": "PU",
+    "event_time": "2026-11-26T18:30:00-08:00",
+    "received_at": "2026-11-27T02:54:00Z",
+    "location": "Los Angeles, CA",
+    "details": {
+      "desc": "Picked up"
+    }
+  },
+  {
+    "event_id": "ev_XS1008_10",
+    "shipment_id": "XS1008",
+    "source": "fedex_api",
+    "raw_code": "AR",
+    "event_time": "2026-11-28T09:00:00-08:00",
+    "received_at": "2026-11-28T17:24:00Z",
+    "location": "Seattle, WA",
+    "details": {
+      "desc": "Arrived at FedEx local facility"
+    }
+  },
+  {
+    "event_id": "ev_XS1008_11",
+    "shipment_id": "XS1008",
+    "source": "fedex_api",
+    "raw_code": "OD",
+    "event_time": "2026-12-01T08:00:00-08:00",
+    "received_at": "2026-12-01T16:24:00Z",
+    "location": "Seattle, WA",
+    "details": {
+      "desc": "On FedEx vehicle for delivery"
+    }
+  },
+  {
+    "event_id": "ev_XS1008_12",
+    "shipment_id": "XS1008",
+    "source": "fedex_api",
+    "raw_code": "DL",
+    "event_time": "2026-12-01T15:40:00-08:00",
+    "received_at": "2026-12-02T00:04:00Z",
+    "location": "Seattle, WA",
+    "details": {
+      "desc": "Delivered: handed to resident"
+    }
+  },
+  {
+    "event_id": "ev_XS2001_01",
+    "shipment_id": "XS2001",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-26T10:00:00+05:30",
+    "received_at": "2026-11-26T04:54:00Z",
+    "location": "Jaipur, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2001_02",
+    "shipment_id": "XS2001",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-27T15:00:00+05:30",
+    "received_at": "2026-11-27T09:54:00Z",
+    "location": "Jaipur, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2001_03",
+    "shipment_id": "XS2001",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-28T09:00:00+05:30",
+    "received_at": "2026-11-28T03:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2001_04",
+    "shipment_id": "XS2001",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-29T12:00:00+05:30",
+    "received_at": "2026-11-29T06:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2002_01",
+    "shipment_id": "XS2002",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-28T10:30:00+05:30",
+    "received_at": "2026-11-28T05:24:00Z",
+    "location": "Kochi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2002_02",
+    "shipment_id": "XS2002",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-29T14:00:00+05:30",
+    "received_at": "2026-11-29T08:54:00Z",
+    "location": "Kochi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2002_03",
+    "shipment_id": "XS2002",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-30T07:30:00+05:30",
+    "received_at": "2026-11-30T02:24:00Z",
+    "location": "Mumbai, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2002_04",
+    "shipment_id": "XS2002",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-30T11:00:00+05:30",
+    "received_at": "2026-11-30T05:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2002_05",
+    "shipment_id": "XS2002",
+    "source": "in_broker_api",
+    "raw_code": "QUERY_RAISED",
+    "event_time": "2026-12-01T15:30:00+05:30",
+    "received_at": "2026-12-01T10:24:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {
+      "reason": "declared invoice value does not match the valuation for HS code 0904 (pepper)",
+      "documents_requested": [
+        "corrected commercial invoice",
+        "product specification sheet"
+      ]
+    }
+  },
+  {
+    "event_id": "ev_XS2003_01",
+    "shipment_id": "XS2003",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-20T11:00:00+05:30",
+    "received_at": "2026-11-20T05:54:00Z",
+    "location": "Bengaluru, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2003_02",
+    "shipment_id": "XS2003",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-21T15:00:00+05:30",
+    "received_at": "2026-11-21T09:54:00Z",
+    "location": "Bengaluru, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2003_03",
+    "shipment_id": "XS2003",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-22T10:00:00+05:30",
+    "received_at": "2026-11-22T04:54:00Z",
+    "location": "Bengaluru, IN (BLR)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2003_04",
+    "shipment_id": "XS2003",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-23T14:30:00+05:30",
+    "received_at": "2026-11-23T09:24:00Z",
+    "location": "Bengaluru, IN (BLR)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2003_05",
+    "shipment_id": "XS2003",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-25T03:00:00Z",
+    "received_at": "2026-11-25T03:24:00Z",
+    "location": "Bengaluru, IN (BLR)",
+    "details": {
+      "flight": "MC 471",
+      "from": "BLR",
+      "to": "LAX"
+    }
+  },
+  {
+    "event_id": "ev_XS2003_06",
+    "shipment_id": "XS2003",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-25T23:00:00Z",
+    "received_at": "2026-11-25T23:24:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {
+      "flight": "MC 471"
+    }
+  },
+  {
+    "event_id": "ev_XS2003_07",
+    "shipment_id": "XS2003",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-11-27T10:00:00-08:00",
+    "received_at": "2026-11-27T18:24:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2003_08",
+    "shipment_id": "XS2003",
+    "source": "xindus_ops",
+    "raw_code": "HANDOVER_LM",
+    "event_time": "2026-11-28T10:00:00-08:00",
+    "received_at": "2026-11-28T18:24:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {
+      "carrier": "PacWest Courier",
+      "tracking_number": "PW-88231047"
+    }
+  },
+  {
+    "event_id": "ev_XS2004_01",
+    "shipment_id": "XS2004",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-17T10:00:00+05:30",
+    "received_at": "2026-11-17T04:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2004_02",
+    "shipment_id": "XS2004",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-18T14:00:00+05:30",
+    "received_at": "2026-11-18T08:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2004_03",
+    "shipment_id": "XS2004",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-18T20:00:00+05:30",
+    "received_at": "2026-11-18T14:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2004_04",
+    "shipment_id": "XS2004",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-19T11:00:00+05:30",
+    "received_at": "2026-11-19T05:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2004_05",
+    "shipment_id": "XS2004",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-20T10:30:00+05:30",
+    "received_at": "2026-11-20T05:24:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2004_06",
+    "shipment_id": "XS2004",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-22T02:00:00Z",
+    "received_at": "2026-11-22T02:24:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {
+      "flight": "MC 101",
+      "from": "DEL",
+      "to": "JFK"
+    }
+  },
+  {
+    "event_id": "ev_XS2004_07",
+    "shipment_id": "XS2004",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-22T18:00:00Z",
+    "received_at": "2026-11-22T18:24:00Z",
+    "location": "New York, US (JFK)",
+    "details": {
+      "flight": "MC 101"
+    }
+  },
+  {
+    "event_id": "ev_XS2004_08",
+    "shipment_id": "XS2004",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-11-24T11:00:00-05:00",
+    "received_at": "2026-11-24T16:24:00Z",
+    "location": "New York, US (JFK)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2004_09",
+    "shipment_id": "XS2004",
+    "source": "xindus_ops",
+    "raw_code": "HANDOVER_LM",
+    "event_time": "2026-11-25T14:00:00-05:00",
+    "received_at": "2026-11-25T19:24:00Z",
+    "location": "New York, US (JFK)",
+    "details": {
+      "carrier": "USPS",
+      "tracking_number": "9400111899223344556718"
+    }
+  },
+  {
+    "event_id": "ev_XS2004_10",
+    "shipment_id": "XS2004",
+    "source": "usps_api",
+    "raw_code": "Accepted at USPS Origin Facility",
+    "event_time": "2026-11-26T18:00:00-05:00",
+    "received_at": "2026-11-26T23:24:00Z",
+    "location": "Jamaica, NY",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2005_01",
+    "shipment_id": "XS2005",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-28T10:00:00+05:30",
+    "received_at": "2026-11-28T04:54:00Z",
+    "location": "Moradabad, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2005_02",
+    "shipment_id": "XS2005",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-29T13:00:00+05:30",
+    "received_at": "2026-11-29T07:54:00Z",
+    "location": "Moradabad, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2005_03",
+    "shipment_id": "XS2005",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-30T08:00:00+05:30",
+    "received_at": "2026-11-30T02:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2005_04",
+    "shipment_id": "XS2005",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-30T12:00:00+05:30",
+    "received_at": "2026-11-30T06:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2005_05",
+    "shipment_id": "XS2005",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-12-01T14:00:00+05:30",
+    "received_at": "2026-12-01T08:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2005_06",
+    "shipment_id": "XS2005",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-12-02T03:00:00Z",
+    "received_at": "2026-12-02T03:24:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {
+      "flight": "MC 240",
+      "from": "DEL",
+      "to": "DXB"
+    }
+  },
+  {
+    "event_id": "ev_XS2005_07",
+    "shipment_id": "XS2005",
+    "source": "airline_api",
+    "raw_code": "RCF",
+    "event_time": "2026-12-02T06:40:00Z",
+    "received_at": "2026-12-02T07:04:00Z",
+    "location": "Dubai, AE (DXB)",
+    "details": {
+      "flight": "MC 240"
+    }
+  },
+  {
+    "event_id": "ev_XS2005_08",
+    "shipment_id": "XS2005",
+    "source": "airline_api",
+    "raw_code": "OFLD",
+    "event_time": "2026-12-02T14:30:00Z",
+    "received_at": "2026-12-02T14:54:00Z",
+    "location": "Dubai, AE (DXB)",
+    "details": {
+      "flight": "MC 330",
+      "reason": "offloaded from connecting flight MC 330 (DXB-JFK) due to lack of space"
+    }
+  },
+  {
+    "event_id": "ev_XS2005_09",
+    "shipment_id": "XS2005",
+    "source": "airline_api",
+    "raw_code": "RBK",
+    "event_time": "2026-12-03T09:00:00Z",
+    "received_at": "2026-12-03T09:24:00Z",
+    "location": "Dubai, AE (DXB)",
+    "details": {
+      "flight": "MC 332",
+      "from": "DXB",
+      "to": "JFK",
+      "scheduled_departure": "2026-12-05T08:00:00+04:00"
+    }
+  },
+  {
+    "event_id": "ev_XS2006_01",
+    "shipment_id": "XS2006",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-26T10:00:00+05:30",
+    "received_at": "2026-11-26T04:54:00Z",
+    "location": "Pune, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2006_02",
+    "shipment_id": "XS2006",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-27T15:30:00+05:30",
+    "received_at": "2026-11-27T10:24:00Z",
+    "location": "Pune, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2006_03",
+    "shipment_id": "XS2006",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-28T09:00:00+05:30",
+    "received_at": "2026-11-28T03:54:00Z",
+    "location": "Mumbai, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2006_04",
+    "shipment_id": "XS2006",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-28T13:00:00+05:30",
+    "received_at": "2026-11-28T07:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2006_05",
+    "shipment_id": "XS2006",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-29T11:00:00+05:30",
+    "received_at": "2026-11-29T05:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2006_06",
+    "shipment_id": "XS2006",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-12-01T01:30:00Z",
+    "received_at": "2026-12-01T01:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {
+      "flight": "MC 260",
+      "from": "BOM",
+      "to": "FRA"
+    }
+  },
+  {
+    "event_id": "ev_XS2006_07",
+    "shipment_id": "XS2006",
+    "source": "airline_api",
+    "raw_code": "RCF",
+    "event_time": "2026-12-01T06:10:00Z",
+    "received_at": "2026-12-01T06:34:00Z",
+    "location": "Frankfurt, DE (FRA)",
+    "details": {
+      "flight": "MC 260"
+    }
+  },
+  {
+    "event_id": "ev_XS2006_08",
+    "shipment_id": "XS2006",
+    "source": "airline_api",
+    "raw_code": "OFLD",
+    "event_time": "2026-12-01T12:00:00Z",
+    "received_at": "2026-12-01T12:24:00Z",
+    "location": "Frankfurt, DE (FRA)",
+    "details": {
+      "flight": "MC 610",
+      "reason": "connection missed: inbound flight arrived late"
+    }
+  },
+  {
+    "event_id": "ev_XS2007_01",
+    "shipment_id": "XS2007",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-25T10:00:00+05:30",
+    "received_at": "2026-11-25T04:54:00Z",
+    "location": "Moradabad, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2007_02",
+    "shipment_id": "XS2007",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-26T14:00:00+05:30",
+    "received_at": "2026-11-26T08:54:00Z",
+    "location": "Moradabad, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2007_03",
+    "shipment_id": "XS2007",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-27T09:00:00+05:30",
+    "received_at": "2026-11-27T03:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2007_04",
+    "shipment_id": "XS2007",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-27T13:00:00+05:30",
+    "received_at": "2026-11-27T07:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2007_05",
+    "shipment_id": "XS2007",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-28T11:00:00+05:30",
+    "received_at": "2026-11-28T05:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2007_06",
+    "shipment_id": "XS2007",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-30T03:30:00Z",
+    "received_at": "2026-11-30T03:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {
+      "flight": "MC 101",
+      "from": "DEL",
+      "to": "JFK"
+    }
+  },
+  {
+    "event_id": "ev_XS2007_07",
+    "shipment_id": "XS2007",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-30T19:00:00Z",
+    "received_at": "2026-11-30T19:24:00Z",
+    "location": "New York, US (JFK)",
+    "details": {
+      "flight": "MC 101"
+    }
+  },
+  {
+    "event_id": "ev_XS2007_08",
+    "shipment_id": "XS2007",
+    "source": "us_broker_api",
+    "raw_code": "ENTRY_FILED",
+    "event_time": "2026-11-30T18:00:00-05:00",
+    "received_at": "2026-11-30T23:24:00Z",
+    "location": "New York, US (JFK)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2007_09",
+    "shipment_id": "XS2007",
+    "source": "us_broker_api",
+    "raw_code": "CBP_HOLD_DUTY",
+    "event_time": "2026-12-01T10:15:00-05:00",
+    "received_at": "2026-12-01T15:39:00Z",
+    "location": "New York, US (JFK)",
+    "details": {
+      "reason": "duty and fees pending payment",
+      "amount_usd": 38.4,
+      "payer": "seller (DDP)"
+    }
+  },
+  {
+    "event_id": "ev_XS2008_01",
+    "shipment_id": "XS2008",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-26T11:00:00+05:30",
+    "received_at": "2026-11-26T05:54:00Z",
+    "location": "Mumbai, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2008_02",
+    "shipment_id": "XS2008",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-27T16:00:00+05:30",
+    "received_at": "2026-11-27T10:54:00Z",
+    "location": "Mumbai, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2008_03",
+    "shipment_id": "XS2008",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-28T12:00:00+05:30",
+    "received_at": "2026-11-28T06:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2008_04",
+    "shipment_id": "XS2008",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-29T15:00:00+05:30",
+    "received_at": "2026-11-29T09:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2008_05",
+    "shipment_id": "XS2008",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-30T01:00:00Z",
+    "received_at": "2026-11-30T01:24:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {
+      "flight": "MC 480",
+      "from": "BOM",
+      "to": "LAX"
+    }
+  },
+  {
+    "event_id": "ev_XS2008_06",
+    "shipment_id": "XS2008",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-30T23:00:00Z",
+    "received_at": "2026-11-30T23:24:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {
+      "flight": "MC 480"
+    }
+  },
+  {
+    "event_id": "ev_XS2008_07",
+    "shipment_id": "XS2008",
+    "source": "us_broker_api",
+    "raw_code": "ENTRY_FILED",
+    "event_time": "2026-11-30T18:00:00-08:00",
+    "received_at": "2026-12-01T02:24:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2008_08",
+    "shipment_id": "XS2008",
+    "source": "us_broker_api",
+    "raw_code": "CBP_HOLD_DOCS",
+    "event_time": "2026-12-01T11:30:00-08:00",
+    "received_at": "2026-12-01T19:54:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {
+      "reason": "FDA review of herbal supplements: documents required",
+      "documents_requested": [
+        "FDA Prior Notice confirmation number",
+        "ingredient list and product labels"
+      ]
+    }
+  },
+  {
+    "event_id": "ev_XS2009_01",
+    "shipment_id": "XS2009",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-22T10:00:00+05:30",
+    "received_at": "2026-11-22T04:54:00Z",
+    "location": "Bengaluru, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2009_02",
+    "shipment_id": "XS2009",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-23T15:00:00+05:30",
+    "received_at": "2026-11-23T09:54:00Z",
+    "location": "Bengaluru, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2009_03",
+    "shipment_id": "XS2009",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-24T11:00:00+05:30",
+    "received_at": "2026-11-24T05:54:00Z",
+    "location": "Bengaluru, IN (BLR)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2009_04",
+    "shipment_id": "XS2009",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-25T16:00:00+05:30",
+    "received_at": "2026-11-25T10:54:00Z",
+    "location": "Bengaluru, IN (BLR)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2009_05",
+    "shipment_id": "XS2009",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-26T02:00:00Z",
+    "received_at": "2026-11-26T02:24:00Z",
+    "location": "Bengaluru, IN (BLR)",
+    "details": {
+      "flight": "MC 475",
+      "from": "BLR",
+      "to": "ORD"
+    }
+  },
+  {
+    "event_id": "ev_XS2009_06",
+    "shipment_id": "XS2009",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-26T21:00:00Z",
+    "received_at": "2026-11-26T21:24:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {
+      "flight": "MC 475"
+    }
+  },
+  {
+    "event_id": "ev_XS2009_07",
+    "shipment_id": "XS2009",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-11-27T10:00:00-06:00",
+    "received_at": "2026-11-27T16:24:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2009_08",
+    "shipment_id": "XS2009",
+    "source": "xindus_ops",
+    "raw_code": "HANDOVER_LM",
+    "event_time": "2026-11-28T09:00:00-06:00",
+    "received_at": "2026-11-28T15:24:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {
+      "carrier": "FedEx",
+      "tracking_number": "784512093644"
+    }
+  },
+  {
+    "event_id": "ev_XS2009_09",
+    "shipment_id": "XS2009",
+    "source": "fedex_api",
+    "raw_code": "PU",
+    "event_time": "2026-11-28T12:30:00-06:00",
+    "received_at": "2026-11-28T18:54:00Z",
+    "location": "Chicago, IL",
+    "details": {
+      "desc": "Picked up"
+    }
+  },
+  {
+    "event_id": "ev_XS2009_10",
+    "shipment_id": "XS2009",
+    "source": "fedex_api",
+    "raw_code": "AR",
+    "event_time": "2026-11-29T03:15:00-06:00",
+    "received_at": "2026-11-29T09:39:00Z",
+    "location": "Memphis, TN",
+    "details": {
+      "desc": "Arrived at FedEx hub"
+    }
+  },
+  {
+    "event_id": "ev_XS2009_11",
+    "shipment_id": "XS2009",
+    "source": "fedex_api",
+    "raw_code": "OD",
+    "event_time": "2026-12-01T08:00:00-07:00",
+    "received_at": "2026-12-01T15:24:00Z",
+    "location": "Denver, CO",
+    "details": {
+      "desc": "On FedEx vehicle for delivery"
+    }
+  },
+  {
+    "event_id": "ev_XS2009_12",
+    "shipment_id": "XS2009",
+    "source": "fedex_api",
+    "raw_code": "DL",
+    "event_time": "2026-12-01T13:10:00-07:00",
+    "received_at": "2026-12-01T20:34:00Z",
+    "location": "Denver, CO",
+    "details": {
+      "desc": "Delivered: left at front door"
+    }
+  },
+  {
+    "event_id": "ev_XS2009_13",
+    "shipment_id": "XS2009",
+    "source": "fedex_api",
+    "raw_code": "AR",
+    "event_time": "2026-12-03T19:40:00-06:00",
+    "received_at": "2026-12-04T02:04:00Z",
+    "location": "Memphis, TN",
+    "details": {
+      "desc": "Arrived at FedEx hub"
+    }
+  },
+  {
+    "event_id": "ev_XS2010_01",
+    "shipment_id": "XS2010",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-27T10:00:00+05:30",
+    "received_at": "2026-11-27T04:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2010_02",
+    "shipment_id": "XS2010",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-28T14:00:00+05:30",
+    "received_at": "2026-11-28T08:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2010_03",
+    "shipment_id": "XS2010",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-28T21:00:00+05:30",
+    "received_at": "2026-11-28T15:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2010_04",
+    "shipment_id": "XS2010",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-29T11:00:00+05:30",
+    "received_at": "2026-11-29T05:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2010_05",
+    "shipment_id": "XS2010",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-30T10:00:00+05:30",
+    "received_at": "2026-11-30T04:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2010_06",
+    "shipment_id": "XS2010",
+    "source": "us_broker_api",
+    "raw_code": "ENTRY_FILED",
+    "event_time": "2026-12-03T20:00:00-05:00",
+    "received_at": "2026-12-04T01:24:00Z",
+    "location": "New York, US (JFK)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2010_07",
+    "shipment_id": "XS2010",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-12-04T06:00:00-05:00",
+    "received_at": "2026-12-04T12:00:00Z",
+    "location": "New York, US (JFK)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2011_01",
+    "shipment_id": "XS2011",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-21T10:00:00+05:30",
+    "received_at": "2026-11-21T04:54:00Z",
+    "location": "Pune, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2011_02",
+    "shipment_id": "XS2011",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-22T15:00:00+05:30",
+    "received_at": "2026-11-22T09:54:00Z",
+    "location": "Pune, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2011_03",
+    "shipment_id": "XS2011",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-23T09:00:00+05:30",
+    "received_at": "2026-11-23T03:54:00Z",
+    "location": "Mumbai, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2011_04",
+    "shipment_id": "XS2011",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-23T13:00:00+05:30",
+    "received_at": "2026-11-23T07:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2011_05",
+    "shipment_id": "XS2011",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-24T11:00:00+05:30",
+    "received_at": "2026-11-24T05:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2011_06",
+    "shipment_id": "XS2011",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-26T01:00:00Z",
+    "received_at": "2026-11-26T01:24:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {
+      "flight": "MC 480",
+      "from": "BOM",
+      "to": "LAX"
+    }
+  },
+  {
+    "event_id": "ev_XS2011_07",
+    "shipment_id": "XS2011",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-26T23:00:00Z",
+    "received_at": "2026-11-26T23:24:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {
+      "flight": "MC 480"
+    }
+  },
+  {
+    "event_id": "ev_XS2011_08",
+    "shipment_id": "XS2011",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-11-27T10:00:00-08:00",
+    "received_at": "2026-11-27T18:24:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2011_09",
+    "shipment_id": "XS2011",
+    "source": "xindus_ops",
+    "raw_code": "HANDOVER_LM",
+    "event_time": "2026-11-28T15:00:00-08:00",
+    "received_at": "2026-11-28T23:24:00Z",
+    "location": "Los Angeles, US (LAX)",
+    "details": {
+      "carrier": "UPS",
+      "tracking_number": "1Z9X47A20391827655"
+    }
+  },
+  {
+    "event_id": "ev_XS2011_10",
+    "shipment_id": "XS2011",
+    "source": "ups_api",
+    "raw_code": "OR",
+    "event_time": "2026-11-28T19:00:00-08:00",
+    "received_at": "2026-11-29T03:24:00Z",
+    "location": "Los Angeles, CA",
+    "details": {
+      "desc": "Origin scan"
+    }
+  },
+  {
+    "event_id": "ev_XS2011_11",
+    "shipment_id": "XS2011",
+    "source": "ups_api",
+    "raw_code": "IT",
+    "event_time": "2026-11-30T06:00:00-07:00",
+    "received_at": "2026-11-30T13:24:00Z",
+    "location": "Phoenix, AZ",
+    "details": {
+      "desc": "Arrived at UPS facility"
+    }
+  },
+  {
+    "event_id": "ev_XS2012_01",
+    "shipment_id": "XS2012",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-23T10:00:00+05:30",
+    "received_at": "2026-11-23T04:54:00Z",
+    "location": "Kochi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2012_02",
+    "shipment_id": "XS2012",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-24T14:00:00+05:30",
+    "received_at": "2026-11-24T08:54:00Z",
+    "location": "Kochi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2012_03",
+    "shipment_id": "XS2012",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-25T08:00:00+05:30",
+    "received_at": "2026-11-25T02:54:00Z",
+    "location": "Mumbai, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2012_04",
+    "shipment_id": "XS2012",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-25T12:00:00+05:30",
+    "received_at": "2026-11-25T06:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2012_05",
+    "shipment_id": "XS2012",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-11-26T15:00:00+05:30",
+    "received_at": "2026-11-26T09:54:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2012_06",
+    "shipment_id": "XS2012",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-11-28T02:00:00Z",
+    "received_at": "2026-11-28T02:24:00Z",
+    "location": "Mumbai, IN (BOM)",
+    "details": {
+      "flight": "MC 290",
+      "from": "BOM",
+      "to": "ORD"
+    }
+  },
+  {
+    "event_id": "ev_XS2012_07",
+    "shipment_id": "XS2012",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-11-28T19:00:00Z",
+    "received_at": "2026-11-28T19:24:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {
+      "flight": "MC 290"
+    }
+  },
+  {
+    "event_id": "ev_XS2012_08",
+    "shipment_id": "XS2012",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-11-29T10:00:00-06:00",
+    "received_at": "2026-11-29T16:24:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2012_09",
+    "shipment_id": "XS2012",
+    "source": "xindus_ops",
+    "raw_code": "HANDOVER_LM",
+    "event_time": "2026-11-30T09:00:00-06:00",
+    "received_at": "2026-11-30T15:24:00Z",
+    "location": "Chicago, US (ORD)",
+    "details": {
+      "carrier": "USPS",
+      "tracking_number": "9400111899223344556725"
+    }
+  },
+  {
+    "event_id": "ev_XS2012_10",
+    "shipment_id": "XS2012",
+    "source": "usps_api",
+    "raw_code": "Accepted at USPS Origin Facility",
+    "event_time": "2026-11-30T13:00:00-06:00",
+    "received_at": "2026-11-30T19:24:00Z",
+    "location": "Chicago, IL",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2012_11",
+    "shipment_id": "XS2012",
+    "source": "usps_api",
+    "raw_code": "Arrived at USPS Regional Facility",
+    "event_time": "2026-12-02T22:00:00-06:00",
+    "received_at": "2026-12-03T04:24:00Z",
+    "location": "Houston, TX",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2012_12",
+    "shipment_id": "XS2012",
+    "source": "usps_api",
+    "raw_code": "Out for Delivery",
+    "event_time": "2026-12-03T08:00:00-06:00",
+    "received_at": "2026-12-03T14:24:00Z",
+    "location": "Houston, TX",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2012_13",
+    "shipment_id": "XS2012",
+    "source": "usps_api",
+    "raw_code": "Undeliverable as Addressed - Insufficient Address",
+    "event_time": "2026-12-03T15:30:00-06:00",
+    "received_at": "2026-12-03T21:54:00Z",
+    "location": "Houston, TX",
+    "details": {
+      "reason": "the apartment or unit number is missing from the address",
+      "consumer_action": "share the apartment or unit number for the delivery address"
+    }
+  },
+  {
+    "event_id": "ev_XS2013_01",
+    "shipment_id": "XS2013",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-30T10:30:00+05:30",
+    "received_at": "2026-11-30T05:24:00Z",
+    "location": "Pune, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2014_08",
+    "shipment_id": "XS2014",
+    "source": "airline_api",
+    "raw_code": "DEP",
+    "event_time": "2026-12-02T01:00:00Z",
+    "received_at": "2026-12-02T01:24:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {
+      "flight": "MC 101",
+      "from": "DEL",
+      "to": "JFK"
+    }
+  },
+  {
+    "event_id": "ev_XS2014_07",
+    "shipment_id": "XS2014",
+    "source": "xindus_ops",
+    "raw_code": "EXP_CLR",
+    "event_time": "2026-12-01T03:35:00Z",
+    "received_at": "2026-12-01T03:59:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2014_02",
+    "shipment_id": "XS2014",
+    "source": "xindus_ops",
+    "raw_code": "PKD",
+    "event_time": "2026-11-29T14:00:00+05:30",
+    "received_at": "2026-11-29T08:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2014_15",
+    "shipment_id": "XS2014",
+    "source": "fedex_api",
+    "raw_code": "PU",
+    "event_time": "2026-12-03T21:30:00-05:00",
+    "received_at": "2026-12-04T02:54:00Z",
+    "location": "Jamaica, NY",
+    "details": {
+      "desc": "Picked up"
+    }
+  },
+  {
+    "event_id": "ev_XS2014_01",
+    "shipment_id": "XS2014",
+    "source": "xindus_ops",
+    "raw_code": "BKD",
+    "event_time": "2026-11-28 10:00:00",
+    "received_at": "2026-11-28T04:54:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2014_06",
+    "shipment_id": "XS2014",
+    "source": "in_broker_api",
+    "raw_code": "LEO",
+    "event_time": "2026-12-01T09:00:00+05:30",
+    "received_at": "2026-12-01T03:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2014_03",
+    "shipment_id": "XS2014",
+    "source": "xindus_ops",
+    "raw_code": "Shipment picked up",
+    "event_time": "2026-11-29T14:10:00+05:30",
+    "received_at": "2026-11-29T11:40:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2014_14",
+    "shipment_id": "XS2014",
+    "source": "xindus_ops",
+    "raw_code": "HANDOVER_LM",
+    "event_time": "2026-12-03T18:00:00-05:00",
+    "received_at": "2026-12-03T23:24:00Z",
+    "location": "New York, US (JFK)",
+    "details": {
+      "carrier": "FedEx",
+      "tracking_number": "784512093722"
+    }
+  },
+  {
+    "event_id": "ev_XS2014_05",
+    "shipment_id": "XS2014",
+    "source": "in_broker_api",
+    "raw_code": "SB_FILED",
+    "event_time": "2026-11-30T11:00:00+05:30",
+    "received_at": "2026-11-30T05:54:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2014_16",
+    "shipment_id": "XS2014",
+    "source": "fedex_api",
+    "raw_code": "AR",
+    "event_time": "2026-12-04T06:40:00-05:00",
+    "received_at": "2026-12-04T12:04:00Z",
+    "location": "Newark, NJ",
+    "details": {
+      "desc": "Arrived at FedEx local facility"
+    }
+  },
+  {
+    "event_id": "ev_XS2014_09",
+    "shipment_id": "XS2014",
+    "source": "airline_api",
+    "raw_code": "STATUS_77",
+    "event_time": "2026-12-02T01:05:00Z",
+    "received_at": "2026-12-02T01:29:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2014_11",
+    "shipment_id": "XS2014",
+    "source": "airline_api",
+    "raw_code": "ARR",
+    "event_time": "2026-12-02T17:30:00Z",
+    "received_at": "2026-12-02T17:54:00Z",
+    "location": "New York, US (JFK)",
+    "details": {
+      "flight": "MC 101"
+    }
+  },
+  {
+    "event_id": "ev_XS2014_13",
+    "shipment_id": "XS2014",
+    "source": "us_broker_api",
+    "raw_code": "CBP_RELEASED",
+    "event_time": "2026-12-03T11:00:00-05:00",
+    "received_at": "2026-12-04T12:00:00Z",
+    "location": "New York, US (JFK)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2014_12",
+    "shipment_id": "XS2014",
+    "source": "us_broker_api",
+    "raw_code": "ENTRY_FILED",
+    "event_time": "2026-12-02T15:00:00-05:00",
+    "received_at": "2026-12-02T20:24:00Z",
+    "location": "New York, US (JFK)",
+    "details": {}
+  },
+  {
+    "event_id": "ev_XS2014_10",
+    "shipment_id": "XS2014",
+    "source": "xindus_ops",
+    "raw_code": "FLT_DEP",
+    "event_time": "2026-12-02T08:30:00+05:30",
+    "received_at": "2026-12-02T03:24:00Z",
+    "location": "Delhi, IN (DEL)",
+    "details": {
+      "flight": "MC 101"
+    }
+  },
+  {
+    "event_id": "ev_XS2014_04",
+    "shipment_id": "XS2014",
+    "source": "xindus_ops",
+    "raw_code": "HUB_IN",
+    "event_time": "2026-11-29T19:30:00+05:30",
+    "received_at": "2026-11-30T20:00:00Z",
+    "location": "Delhi, IN",
+    "details": {}
+  }
+]

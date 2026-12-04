@@ -1,0 +1,30 @@
+# Who the ops agent contacts, and through which channel.
+# All addresses are fictional and use the reserved .example domain.
+
+partners:
+  QuickCollect Logistics:     {type: "Pickup partner",          channel: "Email",                  address: "dispatch@quickcollect.example"}
+  IndoClear Customs Brokers:  {type: "India customs broker",    channel: "Email",                  address: "ops@indoclear.example"}
+  WestPort Customs Services:  {type: "India customs broker",    channel: "Email",                  address: "desk@westport-customs.example"}
+  Coromandel Clearing Agents: {type: "India customs broker",    channel: "Email",                  address: "ops@coromandel-clearing.example"}
+  Deccan Customs Associates:  {type: "India customs broker",    channel: "Email",                  address: "clearance@deccan-customs.example"}
+  Meridian Air Cargo:         {type: "Airline",                 channel: "Email",                  address: "cargo-ops@meridian-air.example"}
+  Liberty Entry Services:     {type: "US customs broker",       channel: "Email",                  address: "entries@libertyentry.example"}
+  UPS:                        {type: "Last-mile carrier",       channel: "Carrier trace request",  address: "UPS trace desk · account XIN-UPS"}
+  FedEx:                      {type: "Last-mile carrier",       channel: "Carrier trace request",  address: "FedEx trace desk · account XIN-FDX"}
+  USPS:                       {type: "Last-mile carrier",       channel: "Carrier trace request",  address: "USPS business portal · account XIN-USPS"}
+  PacWest Courier:            {type: "Regional carrier",        channel: "Email",                  address: "ops@pacwest-courier.example"}
+  Xindus India hub:           {type: "Xindus team",             channel: "Ops ticket",             address: "#india-hub-ops"}
+  Xindus US gateway:          {type: "Xindus team",             channel: "Ops ticket",             address: "#us-gateway-ops"}
+
+seller:
+  channel: "Seller Hub + email"
+  address: "{slug}@sellers.example"
+
+customer:
+  channel: "WhatsApp"
+
+escalation:
+  name: "Xindus ops lead"
+  type: "Xindus team"
+  channel: "Ops ticket"
+  address: "#ops-escalations"

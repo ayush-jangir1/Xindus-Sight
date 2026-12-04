@@ -1,0 +1,74 @@
+# Each partner API reports status in its own vocabulary.
+# This file maps every raw code to one canonical event type.
+# Codes not listed here are flagged as UNMAPPED_CODE and left out of the timeline.
+#
+# default_tz is used when a partner sends a timestamp with no timezone.
+
+sources:
+  xindus_ops:    {role: xindus,       default_tz: "+05:30", name: "Xindus operations system"}
+  in_broker_api: {role: india_broker, default_tz: "+05:30", name: "India customs broker API"}
+  airline_api:   {role: airline,      default_tz: "+00:00", name: "Airline cargo API"}
+  us_broker_api: {role: us_broker,    default_tz: "-05:00", name: "US customs broker API"}
+  ups_api:       {role: last_mile,    default_tz: "-05:00", name: "UPS tracking API"}
+  fedex_api:     {role: last_mile,    default_tz: "-06:00", name: "FedEx tracking API"}
+  usps_api:      {role: last_mile,    default_tz: "-05:00", name: "USPS tracking API"}
+  pacwest_api:   {role: last_mile,    default_tz: "-08:00", name: "PacWest Courier API"}
+
+codes:
+  xindus_ops:
+    BKD: BOOKED
+    PKD: PICKED_UP
+    "Shipment picked up": PICKED_UP
+    HUB_IN: RECEIVED_AT_HUB
+    EXP_CLR: EXPORT_CLEARED        # Xindus mirror of the broker's clearance
+    FLT_DEP: FLIGHT_DEPARTED       # Xindus mirror of the airline's departure
+    HANDOVER_LM: HANDED_TO_CARRIER
+
+  in_broker_api:
+    SB_FILED: EXPORT_FILED         # shipping bill filed
+    LEO: EXPORT_CLEARED            # let export order
+    QUERY_RAISED: EXPORT_HOLD
+
+  airline_api:                     # Cargo-IMP style status codes
+    DEP: FLIGHT_DEPARTED
+    RCF: TRANSIT_ARRIVED           # received from flight at a transit hub
+    OFLD: CONNECTION_MISSED        # offloaded from the connecting flight
+    RBK: FLIGHT_REBOOKED
+    ARR: FLIGHT_ARRIVED            # arrived at the US gateway
+
+  us_broker_api:
+    ENTRY_FILED: IMPORT_ENTRY_FILED
+    CBP_RELEASED: IMPORT_CLEARED
+    CBP_HOLD_DUTY: {type: IMPORT_HOLD, reason: DUTY_PENDING}
+    DUTY_PAYMENT_CONFIRMED: {type: IMPORT_HOLD, reason: DUTY_PAID}
+    CBP_HOLD_DOCS: {type: IMPORT_HOLD, reason: DOCS_REQUIRED}
+
+  ups_api:
+    OR: CARRIER_SCAN               # origin scan
+    IT: CARRIER_SCAN               # in transit
+    OFD: OUT_FOR_DELIVERY
+    DL: DELIVERED
+    EX: DELIVERY_EXCEPTION
+
+  fedex_api:
+    PU: CARRIER_SCAN               # picked up
+    AR: CARRIER_SCAN               # arrived at facility
+    DP: CARRIER_SCAN               # departed facility
+    OD: OUT_FOR_DELIVERY           # on vehicle for delivery
+    DL: DELIVERED
+    DE: DELIVERY_EXCEPTION
+
+  usps_api:
+    "Accepted at USPS Origin Facility": CARRIER_SCAN
+    "Arrived at USPS Regional Facility": CARRIER_SCAN
+    "In Transit to Next Facility": CARRIER_SCAN
+    "Out for Delivery": OUT_FOR_DELIVERY
+    "Delivered, In/At Mailbox": DELIVERED
+    "Undeliverable as Addressed - Insufficient Address": DELIVERY_EXCEPTION
+
+  pacwest_api:
+    RECEIVED: CARRIER_SCAN
+    IN_TRANSIT: CARRIER_SCAN
+    OUT_FOR_DELIVERY: OUT_FOR_DELIVERY
+    DELIVERED: DELIVERED
+    EXCEPTION: DELIVERY_EXCEPTION

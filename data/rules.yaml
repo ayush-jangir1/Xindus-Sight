@@ -1,0 +1,83 @@
+# Expected time between steps of the India -> US journey.
+# expected_hours: normal pace. Up to this, a shipment is ON_TRACK.
+# max_hours:      beyond this the step is overdue and the shipment is STUCK.
+# Between the two, the shipment is DELAYED (slow but still within normal limits).
+#
+# The diagnosis clock is the dataset's pinned `as_of` (data/shipments.json),
+# so every run gives the same answer.
+
+version: 1
+
+thresholds:
+  feed_stale_hours: 24        # a partner feed that hasn't synced for this long is stale
+  late_arrival_hours: 12      # event reached us this long after it happened -> flagged
+  dedupe_window_minutes: 30   # same event type within this window = duplicate
+
+# Rules are keyed by the milestone that starts the clock (the "anchor").
+rules:
+  R01: {from: BOOKED,            next_step: "pickup from the seller",             expected_hours: 24, max_hours: 48, stage: PICKUP,          action_owner: partner,    partner_role: first_mile, seller_action: "confirm the parcel is packed, labelled and ready for collection"}
+  R02: {from: PICKED_UP,         next_step: "export customs filing",              expected_hours: 24, max_hours: 48, stage: ORIGIN_HUB,      action_owner: xindus_ops, partner_role: xindus_india}
+  R03: {from: EXPORT_FILED,      next_step: "export customs clearance",           expected_hours: 24, max_hours: 72, stage: EXPORT_CUSTOMS,  action_owner: partner,    partner_role: india_broker}
+  R04: {from: EXPORT_CLEARED,    next_step: "flight departure to the US",         expected_hours: 24, max_hours: 48, stage: AWAITING_FLIGHT, action_owner: partner,    partner_role: airline}
+  R05: {from: FLIGHT_DEPARTED,   next_step: "arrival in the US",                  expected_hours: 24, max_hours: 48, stage: IN_FLIGHT,       action_owner: partner,    partner_role: airline}
+  R06: {from: FLIGHT_ARRIVED,    next_step: "release by US customs",              expected_hours: 24, max_hours: 48, stage: IMPORT_CUSTOMS,  action_owner: partner,    partner_role: us_broker}
+  R07: {from: IMPORT_CLEARED,    next_step: "handover to the delivery carrier",   expected_hours: 12, max_hours: 24, stage: US_GATEWAY,      action_owner: xindus_ops, partner_role: xindus_us}
+  R08: {from: HANDED_TO_CARRIER, next_step: "first scan by the delivery carrier", expected_hours: 24, max_hours: 48, stage: LAST_MILE,       action_owner: partner,    partner_role: last_mile}
+  R09: {from: CARRIER_SCAN,      next_step: "next carrier scan or delivery",      expected_hours: 24, max_hours: 72, stage: LAST_MILE,       action_owner: partner,    partner_role: last_mile}
+  R10: {from: OUT_FOR_DELIVERY,  next_step: "delivery",                           expected_hours: 12, max_hours: 24, stage: OUT_FOR_DELIVERY, action_owner: partner,   partner_role: last_mile}
+
+# Exceptions reported by partners. While active they override the stage clock.
+holds:
+  H01: {type: EXPORT_HOLD,        stage: EXPORT_CUSTOMS, status: HOLD,      action_owner: seller,   partner_role: india_broker, released_by: EXPORT_CLEARED}
+  H02: {type: IMPORT_HOLD, reason: DUTY_PENDING,  stage: IMPORT_CUSTOMS, status: HOLD, action_owner: seller, partner_role: us_broker, released_by: IMPORT_CLEARED}
+  H03: {type: IMPORT_HOLD, reason: DOCS_REQUIRED, stage: IMPORT_CUSTOMS, status: HOLD, action_owner: seller, partner_role: us_broker, released_by: IMPORT_CLEARED}
+  H04: {type: CONNECTION_MISSED,  stage: IN_FLIGHT,      status: DELAYED,   action_owner: partner,  partner_role: airline, released_by: [FLIGHT_DEPARTED, FLIGHT_ARRIVED], max_hours_to_rebook: 24}
+  H06: {type: IMPORT_HOLD, reason: DUTY_PAID, stage: IMPORT_CUSTOMS, status: HOLD, action_owner: partner, partner_role: us_broker, released_by: IMPORT_CLEARED}
+  H05: {type: DELIVERY_EXCEPTION, stage: LAST_MILE,      status: EXCEPTION, action_owner: consumer, partner_role: last_mile, released_by: [CARRIER_SCAN, OUT_FOR_DELIVERY, DELIVERED]}
+
+# Plain-language description of each stage (safe to show the consumer).
+stages:
+  PICKUP:           {label: "waiting to be picked up from the seller in India", holder_role: seller}
+  ORIGIN_HUB:       {label: "at the Xindus processing hub in India",            holder_role: xindus_india}
+  EXPORT_CUSTOMS:   {label: "in India export customs",                          holder_role: india_broker}
+  AWAITING_FLIGHT:  {label: "cleared by India customs and waiting for its flight", holder_role: airline}
+  IN_FLIGHT:        {label: "on its way to the US by air",                      holder_role: airline}
+  IMPORT_CUSTOMS:   {label: "in US customs",                                    holder_role: us_broker}
+  US_GATEWAY:       {label: "released by US customs and being handed to the delivery carrier", holder_role: xindus_us}
+  LAST_MILE:        {label: "with the delivery carrier",                        holder_role: last_mile}
+  OUT_FOR_DELIVERY: {label: "out for delivery",                                 holder_role: last_mile}
+  DELIVERED:        {label: "delivered",                                        holder_role: none}
+
+# How each partner role is described to people outside Xindus (no partner names).
+role_public_names:
+  seller: "the seller"
+  first_mile: "our pickup partner"
+  xindus_india: "the Xindus hub in India"
+  india_broker: "our India customs broker"
+  airline: "our airline partner"
+  us_broker: "our US customs broker"
+  xindus_us: "the Xindus US gateway"
+  last_mile: "the delivery carrier"
+
+# Which partner role is the source of truth for each event type.
+# Used to settle conflicting reports (e.g. a Xindus mirror vs the airline itself).
+authority:
+  BOOKED: xindus
+  PICKED_UP: xindus
+  RECEIVED_AT_HUB: xindus
+  EXPORT_FILED: india_broker
+  EXPORT_HOLD: india_broker
+  EXPORT_CLEARED: india_broker
+  FLIGHT_DEPARTED: airline
+  TRANSIT_ARRIVED: airline
+  CONNECTION_MISSED: airline
+  FLIGHT_REBOOKED: airline
+  FLIGHT_ARRIVED: airline
+  IMPORT_ENTRY_FILED: us_broker
+  IMPORT_HOLD: us_broker
+  IMPORT_CLEARED: us_broker
+  HANDED_TO_CARRIER: xindus
+  CARRIER_SCAN: last_mile
+  OUT_FOR_DELIVERY: last_mile
+  DELIVERED: last_mile
+  DELIVERY_EXCEPTION: last_mile
